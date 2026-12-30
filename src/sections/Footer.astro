@@ -1,10 +1,49 @@
+---
+import { LINKS } from '../config/site';
+---
+
 <footer class="wrap">
-  <p>Kruzer is in active development. This page describes its design.</p>
+  <div>
+    <h2>Built by Juan Carlos Ojeda Gomez</h2>
+    <p class="role">Platform engineer, Buenos Aires</p>
+  </div>
+  <nav aria-label="Contact">
+    <a href={LINKS.linkedin}>LinkedIn</a>
+  </nav>
+  <p class="notice-line">Kruzer is in active development. This page describes its design.</p>
 </footer>
 
 <style>
   footer {
-    padding-block: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: end;
+    justify-content: space-between;
+    padding-block: 64px 40px;
+  }
+
+  h2 {
+    font-size: clamp(27px, 3vw, 36px);
+  }
+
+  .role {
+    margin-top: 10px;
+    color: var(--mute);
+    font-size: 18px;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .notice-line {
+    flex: 1 0 100%;
+    padding-top: 20px;
+    border-top: 1px solid var(--edge);
     color: var(--mute);
     font-size: 15px;
   }

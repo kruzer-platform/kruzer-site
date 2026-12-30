@@ -185,7 +185,13 @@ for (const current of [loop, services, intake, build, close, rogue]) {
                 .join();
             }),
           );
-          expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+          // Only this diagram, and at the two widths of the plan: the whole page has its own test.
+          if (width === 360 || width === 1280) {
+            const { violations } = await new AxeBuilder({ page })
+              .include(`#${current.id}`)
+              .analyze();
+            expect(violations).toEqual([]);
+          }
         }
         expect(tops.size, 'the drawing never moves between steps').toBe(1);
 

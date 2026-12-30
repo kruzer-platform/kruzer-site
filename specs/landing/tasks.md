@@ -85,11 +85,11 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
 
 ## PR 6 — `landing/static-sections` · the rest of the page
 
-- [ ] **T18 — Icons**
+- [x] **T18 — Icons**
   - Simple Icons at build time, the two Devicon files with their license, and the generic one for LiteLLM. Credits in the README.
   - Verify: each logo's drawing equals its source's. The page contains only the logos it uses. No icon is requested over the network.
 
-- [ ] **T19 — Two ways in, stack, decisions and footer**
+- [x] **T19 — Two ways in, stack, decisions and footer**
   - With the answers of plan §2.
   - Verify: the copy test passes on the whole page: 11 sections in order, and only the approved differences. Screenshots at the four widths.
 

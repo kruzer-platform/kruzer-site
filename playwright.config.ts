@@ -7,6 +7,8 @@ const PORT = 4330;
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
+  // The runner has nothing else to do; on a computer Playwright leaves half the cores free.
+  ...(process.env.CI ? { workers: '100%' } : {}),
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: `http://localhost:${PORT}`, browserName: 'chromium' },
