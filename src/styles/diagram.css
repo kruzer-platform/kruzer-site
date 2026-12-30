@@ -153,6 +153,11 @@
   background: repeating-linear-gradient(var(--toward), var(--line) 0 6px, transparent 6px 14px);
 }
 
+/* The light passes over every other line. */
+.link:is([data-state='on'], [data-state='bad']) {
+  z-index: 1;
+}
+
 .link:is([data-state='on'], [data-state='bad'])::before,
 .link:is([data-state='on'], [data-state='bad'])::after {
   animation: travel 1.5s cubic-bezier(0.45, 0, 0.4, 1) both paused;
@@ -205,6 +210,7 @@
 }
 
 .caption-texts p {
+  text-wrap: balance;
   font-size: clamp(22px, 2.4vw, 30px);
   font-weight: 500;
   line-height: 1.25;
@@ -244,7 +250,52 @@
   clip-path: inset(50%);
 }
 
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 18px 24px;
+}
+
+.panel-title {
+  font-size: 21px;
+}
+
+@media (max-width: 860px) {
+  .panel-head {
+    padding: 12px 14px;
+  }
+
+  .panel-title {
+    font-size: 17px;
+  }
+}
+
+/* On wide screens the caption goes under the drawing, with its button on the right. The loop
+   and the build have their own place for it. */
 @media (min-width: 861px) {
+  .stage {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 32px;
+  }
+
+  .caption {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .link.right,
   .link.left {
     align-self: center;
@@ -331,11 +382,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-live]) .caption-texts {
-    display: none;
+  /* Nothing changes size on Play: the page would jump under the button just pressed. */
+  html:not([data-live]) .caption-texts p[data-state] {
+    visibility: hidden;
   }
 
-  html:not([data-live]) .steps {
+  .steps {
     position: static;
     width: auto;
     height: auto;

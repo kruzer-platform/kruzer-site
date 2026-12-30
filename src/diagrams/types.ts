@@ -1,5 +1,5 @@
-/** How a piece looks in one step: active, blocked or gone. Without a state it is idle. */
-export type State = 'on' | 'bad' | 'off';
+/** How a piece looks in one step: active, blocked, gone or still to come. Without a state it is idle. */
+export type State = 'on' | 'bad' | 'off' | 'todo';
 
 export interface Step<Piece extends string> {
   caption: string;

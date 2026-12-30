@@ -1,0 +1,236 @@
+#close ul {
+  display: grid;
+  gap: 20px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#close li p {
+  text-wrap: pretty;
+  margin-top: 8px;
+  color: var(--mute);
+  font-size: 16px;
+}
+
+#close .agents {
+  margin-top: 32px;
+}
+
+#close .agents li {
+  padding: 20px 22px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+#close .agents h3 {
+  font-size: 21px;
+}
+
+#close .limits-title {
+  margin-top: 64px;
+  font-size: 27px;
+}
+
+#close .limits {
+  margin-top: 24px;
+}
+
+#close .limits li {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+#close h4 {
+  margin: 0;
+  font: 600 20px/1.15 var(--font-display);
+}
+
+/* Its cards already show every step, with or without motion. */
+#close .steps {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+#close .chart-head {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+#close .chart {
+  position: relative;
+  height: 210px;
+  margin-top: 10px;
+}
+
+#close .chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#close .chart path {
+  vector-effect: non-scaling-stroke;
+}
+
+#close .rate {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+#close .threshold {
+  fill: none;
+  stroke: var(--mute);
+  stroke-width: 1.25;
+  stroke-dasharray: 6 6;
+}
+
+/* Each dot sits over the middle of its card, and a line joins them while it is active. */
+#close .dot {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+}
+
+#close .dot::before,
+#close .dot::after {
+  content: '';
+  position: absolute;
+}
+
+#close .dot::before {
+  inset: 0;
+  background: linear-gradient(var(--acc), rgb(69 208 230 / 25%));
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+#close .dot::after {
+  top: -7px;
+  left: -6px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--acc);
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+
+#close .dot[data-state='on']::before {
+  transform: none;
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.4, 1);
+}
+
+#close .dot[data-state='on']::after {
+  background: var(--ink);
+  box-shadow:
+    0 0 0 5px rgb(69 208 230 / 25%),
+    0 0 24px rgb(69 208 230 / 60%);
+}
+
+#close .dot-detect {
+  top: 50%;
+  left: 8.33%;
+}
+
+#close .dot-group {
+  top: 20%;
+  left: 25%;
+}
+
+#close .dot-investigate {
+  top: 24%;
+  left: 41.67%;
+}
+
+#close .dot-conclude {
+  top: 19%;
+  left: 58.33%;
+}
+
+#close .dot-open {
+  top: 24%;
+  left: 75%;
+}
+
+#close .dot-verify {
+  top: 80%;
+  left: 91.67%;
+}
+
+@media (min-width: 861px) {
+  #close .agents {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #close .limits {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* The gaps are inside the columns, so every card is centered under its dot. */
+  #close .moments {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin-inline: -6px;
+  }
+
+  #close .moments .node {
+    margin-inline: 6px;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 860px) {
+  #close .diagram {
+    margin-top: 32px;
+  }
+
+  #close .chart {
+    height: 120px;
+  }
+
+  #close .chart-head {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  #close .chart-head span:last-child {
+    flex: none;
+  }
+
+  #close .moments {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  #close .moments .node {
+    gap: 3px;
+    padding: 9px 12px;
+  }
+
+  #close .moments .node-title {
+    font-size: 16px;
+  }
+
+  #close .moments .node-detail {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  /* The cards are in two columns, not under the dots. */
+  #close .dot::before {
+    display: none;
+  }
+}
