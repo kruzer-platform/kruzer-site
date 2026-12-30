@@ -15,6 +15,7 @@
     "format:check": "prettier --check .",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
+    "render:images": "node scripts/render-images.mjs",
     "secrets": "gitleaks git --redact --no-banner --config .gitleaks.toml --exit-code 1 .",
     "verify": "node scripts/verify.mjs"
   },

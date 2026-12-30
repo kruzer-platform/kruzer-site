@@ -97,7 +97,7 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
 
 ## PR 7 — `landing/launch` · accessibility, performance and sharing
 
-- [ ] **T21 — Metadata and social image**
+- [x] **T21 — Metadata and social image**
   - Title, description, canonical URL, favicon, `robots.txt` and the 1200×630 image.
   - Verify: metadata test. The image measures 1200×630 and is under 300 KB. Changing the site URL in `site.ts` changes every place that uses it, and nothing else holds it (`grep`).
 
