@@ -93,7 +93,7 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
   - With the answers of plan §2.
   - Verify: the copy test passes on the whole page: 11 sections in order, and only the approved differences. Screenshots at the four widths.
 
-- [ ] **T20 — 👤 Juank confirms the look of the whole page**
+- [x] **T20 — 👤 Juank confirms the look of the whole page**
 
 ## PR 7 — `landing/launch` · accessibility, performance and sharing
 
@@ -101,7 +101,7 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
   - Title, description, canonical URL, favicon, `robots.txt` and the 1200×630 image.
   - Verify: metadata test. The image measures 1200×630 and is under 300 KB. Changing the site URL in `site.ts` changes every place that uses it, and nothing else holds it (`grep`).
 
-- [ ] **T22 — Accessibility and performance**
+- [x] **T22 — Accessibility and performance**
   - Verify: axe is clean at 360 and 1280 px in every step. Compressed JavaScript ≤ 30 KB. The whole page can be used with only the keyboard. Lighthouse on the preview passes all but SEO (plan D12).
 
 - [ ] **T23 — Check production, after the merge**
