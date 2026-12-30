@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { APPROVED } from './approved-copy';
+import { ADDED, APPROVED, REMOVED } from './approved-copy';
 
 const reference = readFileSync('specs/landing/design/landing-reference.html', 'utf8');
 const clean = (text: string) => text.replace(/\s+/g, ' ').trim();
 
 function approved(text: string) {
-  return APPROVED.reduce((result, { from, to }) => result.replace(from, to), text);
+  return APPROVED.find(({ from }) => from === text)?.to ?? text;
 }
 
 /** The texts written in the markup of the reference. */
@@ -29,16 +29,28 @@ function scriptTexts() {
 test('carries every text of the reference, except the approved differences', async ({ page }) => {
   await page.goto('/');
   const text = clean((await page.locator('body').textContent()) ?? '');
-  const expected = [...markupTexts(), ...scriptTexts()].map(approved);
+  const original = [...markupTexts(), ...scriptTexts()];
+  const gone = [...APPROVED.map(({ from }) => from), ...REMOVED];
+  // A difference whose text is not in the reference is a typing mistake in the list.
+  expect(gone.filter((one) => !original.includes(one))).toEqual([]);
+  const expected = [...original.filter((one) => !REMOVED.includes(one)).map(approved), ...ADDED];
   expect(expected.length).toBeGreaterThan(150);
   expect(expected.filter((one) => !text.includes(one))).toEqual([]);
-  for (const { from } of APPROVED) expect(text).not.toContain(from);
+  // Whole texts: "Spec" is gone, "Spec and approach" is not.
+  const whole = await page
+    .locator('body *')
+    .evaluateAll((all) =>
+      all.flatMap((element) => [...element.childNodes].map((node) => node.textContent ?? '')),
+    );
+  expect(whole.map(clean).filter((one) => gone.includes(one))).toEqual([]);
 });
 
 test('has the 11 sections in order', async ({ page }) => {
   await page.goto('/');
   const titles = (await page.locator('h1, h2').allTextContents()).map(clean);
-  const expected = [...reference.matchAll(/<h[12][^>]*>([^<]+)</g)].map(([, text = '']) => text);
+  const expected = [...reference.matchAll(/<h[12][^>]*>([^<]+)</g)].map(([, text = '']) =>
+    approved(clean(text)),
+  );
   expect(expected).toHaveLength(11);
   expect(titles).toEqual(expected);
 });

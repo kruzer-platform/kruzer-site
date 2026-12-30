@@ -32,7 +32,7 @@ Juank answered all of them on 2026-12-29. None is open.
 | Q1 | Terraform or OpenTofu in the stack? | The design shows OpenTofu. Kruzer uses Terraform (`specs/gke-migration/plan.md` D13, ADR 0031) | **Terraform** |
 | Q2 | Is OpenBao still right? | It is the backend of `local`, which is frozen. `staging` uses GCP Secret Manager | **Keep OpenBao** |
 | Q3 | "expects a branch back" in "Bring your own agent"? | ADR 0020: the sandbox returns a patch, and the runtime pushes the branch | **"expects a patch back"** |
-| Q4 | "Agents can't merge" | True today. The autonomy policy plans automatic merges for low-risk changes as its last step, behind a flag that is off by default | **Keep the copy**; review it if that flag is ever turned on |
+| Q4 | "Agents can't merge" | True today. The autonomy policy plans automatic merges for low-risk changes as its last step, behind a flag that is off by default | Kept at first. **Replaced on 2026-12-30** by "No agent approves its own work": the page now shows the vision (§15) |
 | Q5 | Jira, Sonar, the SRE agent and the quality agent | None of the four is a planned component in `architecture.md`, which the page links to | **Keep them.** `architecture.md` is updated later, in its own PR. It does not block the launch |
 | Q6 | Where do the missing Pause buttons go? | The spec wants one reachable for every animation; the design has it in two of six | **By the caption in the other four** |
 | Q7 | Logos with strict brand rules (§9) | Read strictly, several owners ask for prior permission | **Keep the logos**, accepting a small risk. Each can be removed at once |
@@ -113,7 +113,7 @@ kruzer-site/
 ```ts
 export const loop = defineDiagram({
   id: 'loop',
-  steps: [{ caption: 'Work comes in, from a person or an agent.', on: ['intake', 'c-ticket-intake'] } /* … */],
+  steps: [{ caption: 'Requests, bugs and findings arrive in one place.', on: ['intake', 'to-intake'] } /* … */],
 });
 ```
 
@@ -143,10 +143,10 @@ In the browser the engine only reads those attributes and switches classes. It c
 
 Below 860 px, the breakpoint of the design.
 
-**The loop: a vertical list with a return rail.** A compact ring was discarded: at 360 px, eight nodes in a ring leave about 70 px each, too little for "SRE and quality agents".
+**The loop: a vertical list with a return rail.** A compact ring was discarded: at 360 px, a ring leaves about 70 px for each node, too little for its texts.
 
-- Eight rows of about 56 px: icon, name, detail, and the person icon where it applies. Short connectors between them.
-- **A rail on the left joins Ticket back to Intake**, and the dot travels up it in step 1. It keeps the closed loop, which is the message of the section. The design hides that connector on phones.
+- Seven rows of about 56 px: icon, name, detail, and the person icon where it applies. Short connectors between them.
+- **A rail on the left joins Observe back to Intake**, and the dot travels up it in step 1. A short dashed one on the right goes from Review back to Build. It keeps the closed loop, which is the message of the section. The design hides that connector on phones.
 - The caption and the Pause button **stick to the top** of the diagram while it is on screen, so the active step and its caption are always seen together. The list and caption need about 615 px; on a shorter screen, sticking is what keeps the caption in view.
 
 **Build**: one vertical path. The review agent and the person sit side by side as two branches of the pull request, then the path goes on to Argo CD and the service. Same sticky caption.
@@ -192,7 +192,7 @@ Exact versions, all at least 7 days old on 2026-12-29.
 - **Site URL** in `src/config/site.ts`; `astro.config.mjs`, the canonical URL and the social tags read it. The custom domain, `kruzer.app`, will be that line plus a `routes` entry in `wrangler.jsonc`.
 - **Title** (approved): *Kruzer: People hold the helm. Agents build the software.*
 - **Description** (approved, from the hero): *Kruzer is an AI software factory for teams that run many services. It takes in work, builds it, ships it and watches it in production.*
-- **Social image** (approved, `design/og-proposal.png`): dark background, the mark and name, the hero's title, and a thin row of the loop's eight nodes. Rendered by Playwright from a local HTML file, and committed.
+- **Social image** (approved, `design/og-proposal.png`): dark background, the mark and name, the hero's title, and a thin row of the loop's stages (seven since 2026-12-30; the proposal shows the first eight). Rendered by Playwright from a local HTML file, and committed.
 - **Favicon**: the provisional mark.
 - **Fonts** through Astro's Fonts API with the local provider, from the npm files: self-hosted, preloaded, with adjusted fallback fonts to avoid layout shift.
 - **Content Security Policy** from Astro (`security.csp`), which writes the hashes of its own scripts and styles. By default it has no `default-src`, so we add `default-src 'self'`. This means **no `style` attributes in the markup**; dynamic values go through classes.
@@ -286,3 +286,18 @@ Filled in as Juank answers. The copy test reads this list from `tests/e2e/approv
 | Services, text alternative | "250 services spread over five projects…" | The same, without the number | 2026-12-29 |
 | Stack, Foundation | OpenTofu | Terraform | 2026-12-29 |
 | Services, Intake, Close and Rogue | No Pause button | Pause button by the caption | 2026-12-29 |
+| Loop, Intake, Build, Close and "Agents can't merge" | The cycle of eight nodes | The cycle of seven stages (§15). Every text is in `approved-copy.ts` | 2026-12-30 |
+
+## 15. The cycle of seven stages
+
+Agreed with Juank on 2026-12-30. The page shows the vision, and some of it goes further than `architecture.md` does today.
+
+**Intake → Triage → Plan → Build → Review → Deploy → Observe**, and back to Intake. **Improve** is apart: it learns from all of them.
+
+- **One door.** Requests from developers and findings from agents enter through Intake and go through the same triage. A ticket is what travels, not a stage.
+- **Four gates, one question each**: Triage (is it worth doing?), Plan (is it the right way?), Review (is it well done?), Deploy (does it go live?). With low risk an agent decides, and the pipeline deploys. With high risk, a person does.
+- **Each project has a flag** for how much agents can decide. A project that sets nothing starts strict.
+- **Authentication, payments, data migrations and the rules of the factory always need a person**, whatever the flag says.
+- **No agent approves its own work.** The one that opens a task cannot accept it, and the one that writes the code cannot merge it. The review agent can merge a low-risk change.
+
+**To bring into `architecture.md`, in its own PR**: the names Triage and Improve, the approvals of Triage, and a review agent that approves and merges. Today it only comments, and every deploy to production needs a person.

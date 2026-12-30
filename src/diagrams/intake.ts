@@ -4,10 +4,10 @@ export const fields = [
   { id: 'receive', name: 'Receive', value: 'Slack, from a developer' },
   { id: 'record', name: 'Record', value: 'GitHub Issue, no duplicates found' },
   { id: 'locate', name: 'Locate', value: 'Service orders, with its owner and autonomy level' },
-  { id: 'triage', name: 'Triage', value: 'Makes sense, clear, low risk' },
-  { id: 'spec', name: 'Spec', value: 'Problem, scope and acceptance criteria' },
-  { id: 'authorize', name: 'Authorize', value: 'Low risk, allowed to start alone' },
-  { id: 'hand-over', name: 'Hand over', value: 'In the runtime queue' },
+  { id: 'assess', name: 'Assess', value: 'Clear, useful, low risk' },
+  { id: 'decide', name: 'Decide', value: 'Accepted by an agent' },
+  { id: 'plan', name: 'Plan', value: 'Scope, approach and acceptance criteria' },
+  { id: 'approve', name: 'Approve', value: 'Low risk, allowed to start alone' },
 ] as const;
 
 /** The fields fill one by one: the current one is lit and the next ones wait. */
@@ -38,18 +38,19 @@ export const intake = defineDiagram({
       pieces: at(2),
     },
     {
-      caption:
-        'A triage agent reads the docs and past decisions. If something is missing, it asks.',
+      caption: 'A triage agent reads the docs and past decisions, then rates the risk.',
       pieces: at(3),
     },
-    { caption: 'It writes a short spec that says what done means.', pieces: at(4) },
     {
-      caption:
-        'A policy with fixed rules decides, not the agent. Anything risky waits for a person.',
+      caption: 'Accept, ask for information or drop. Risky tasks need a person.',
+      pieces: at(4),
+    },
+    {
+      caption: 'Another agent writes a short plan that says what done means.',
       pieces: at(5),
     },
     {
-      caption: 'The task moves on with its context and a recorded authorization.',
+      caption: 'Fixed rules decide who approves: an agent or a person.',
       pieces: at(6),
     },
   ],

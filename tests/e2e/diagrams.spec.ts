@@ -286,7 +286,7 @@ test('without motion, a diagram rests in its complete state', async ({ page }) =
     'Merged',
     'New version live',
     'Working',
-    'In the runtime queue',
+    'Low risk, allowed to start alone',
   ])
     await expect(page.getByText(text, { exact: true })).toBeVisible();
   await expect(page.locator('.caption-texts p[data-state=on]').first()).toBeHidden();

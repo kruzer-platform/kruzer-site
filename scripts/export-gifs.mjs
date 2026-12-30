@@ -106,4 +106,6 @@ try {
 } finally {
   await browser.close();
   server.kill();
+  // Astro keeps the preview running on its own after its command ends.
+  await run('npx', ['astro', 'preview', 'stop']);
 }

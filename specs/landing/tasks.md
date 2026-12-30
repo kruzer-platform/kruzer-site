@@ -119,6 +119,12 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
   - In that repo, with its own rules, branch and CI. The loop GIF goes in `docs/assets/`, with a text alternative and a link to the site.
   - Verify: the README shows it on GitHub, in light and dark themes, on a computer and a phone. `make lint` passes.
 
+## PR 10 — `landing/new-cycle` · the cycle of seven stages
+
+- [x] **T27 — New cycle and names**
+  - The loop, the three sections that detail it, "No agent approves its own work", the social image and the GIFs (plan §15).
+  - Verify: the copy test passes with the approved differences, and fails if one is missing. Every step is whole and readable at the four widths. 👤 Juank approves and merges.
+
 ## Closing
 
 - [ ] **T26 — Acceptance table and retro**

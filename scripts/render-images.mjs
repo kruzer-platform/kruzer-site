@@ -7,7 +7,7 @@ const font = (path) =>
   `url(data:font/woff2;base64,${readFileSync(`node_modules/${path}`).toString('base64')})`;
 const favicon = readFileSync('public/favicon.svg', 'utf8');
 const tokens = readFileSync('src/styles/tokens.css', 'utf8');
-const steps = 'Intake,Approval,Runtime,PR and review,Deploy,Production,Agents,Ticket'.split(',');
+const steps = 'Intake,Triage,Plan,Build,Review,Deploy,Observe'.split(',');
 
 const social = `<!doctype html><meta charset="utf-8"><style>
 ${tokens}

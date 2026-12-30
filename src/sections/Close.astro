@@ -19,7 +19,7 @@ const agents = [
 const limits = [
   {
     name: "Whoever detects doesn't fix",
-    why: 'The SRE agent opens tickets. It never authorizes them or touches production.',
+    why: 'The SRE agent opens tasks. It never accepts them or touches production.',
   },
   {
     name: 'Two failed fixes, then a person',
@@ -34,7 +34,7 @@ const limits = [
 
 <section id="close" class="part">
   <div class="wrap">
-    <h2>Close: from production to a new task</h2>
+    <h2>Observe: from production to a new task</h2>
     <p class="lead">
       Kruzer looks after what it has already built. Two agents turn problems into tasks, and each
       one waits for a signal before it starts.
