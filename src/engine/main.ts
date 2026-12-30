@@ -3,7 +3,7 @@ import { Player } from './player';
 declare global {
   interface Window {
     /** Export hook: shows one exact frame of a diagram. Steps count from 0. */
-    __kruzer?: { seek(id: string, step: number, progress: number): void };
+    __kruzer?: { seek(id: string, step: number, progress: number): Promise<void> };
   }
 }
 
@@ -48,8 +48,8 @@ document.addEventListener('visibilitychange', () => {
 setPlaying(playing);
 
 window.__kruzer = {
-  seek(id, step, progress) {
+  async seek(id, step, progress) {
     observer.disconnect();
-    players.get(id)?.seek(step, progress);
+    await players.get(id)?.seek(step, progress);
   },
 };
