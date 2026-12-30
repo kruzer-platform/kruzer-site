@@ -7,9 +7,11 @@ interface Props {
 }
 
 const { icon, size = 28 } = Astro.props;
-const { path, color } = BRAND_ICONS[icon];
+const { size: box, paths } = BRAND_ICONS[icon];
 ---
 
-<svg class="brand-icon" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-  <path d={path} fill={color}></path>
+<svg class="brand-icon" width={size} height={size} viewBox={`0 0 ${box} ${box}`} aria-hidden="true">
+  {paths.map(({ d, color }) => (
+    <path d={d} fill={color} />
+  ))}
 </svg>

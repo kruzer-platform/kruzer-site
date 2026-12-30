@@ -1,0 +1,69 @@
+---
+const decisions = [
+  {
+    name: "Agents can't merge",
+    why: "They work under their own GitHub identity, which can't bypass branch protection. Merging stays with a person.",
+  },
+  {
+    name: 'One gateway for every model call',
+    why: 'Each agent has its own key and budget. Switching models is a config change, and the cost of a run is never a guess.',
+  },
+  {
+    name: 'The cloud is a replaceable layer',
+    why: "Infrastructure hands over a cluster and a small contract. The platform above doesn't know which provider it runs on.",
+  },
+  {
+    name: 'Bring your own agent',
+    why: 'The runtime passes in a task and expects a patch back. Claude Code is the default, and another harness can take its place.',
+  },
+];
+---
+
+<section id="decisions">
+  <div class="wrap">
+    <h2>Decisions that shaped it</h2>
+    <div class="grid">
+      {decisions.map(({ name, why }) => (
+        <div>
+          <h3>{name}</h3>
+          <p>{why}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* The one bright block of the page, as in the design. */
+  section {
+    padding-block: clamp(56px, 6.8vw, 88px);
+    background: linear-gradient(100deg, var(--acc), var(--acc-light));
+    color: var(--on-ink);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 72px;
+    margin-top: 44px;
+  }
+
+  h3 {
+    font-size: 25px;
+    line-height: 1.15;
+  }
+
+  p {
+    max-width: 52ch;
+    margin-top: 10px;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 32px;
+    }
+  }
+</style>

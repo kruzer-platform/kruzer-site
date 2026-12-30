@@ -1,0 +1,39 @@
+---
+import type { BrandIconName } from '../icons/brand';
+import Brand from './Brand.astro';
+
+interface Props {
+  tools: readonly { icon: BrandIconName; name: string }[];
+}
+
+const { tools } = Astro.props;
+---
+
+<ul>
+  {tools.map(({ icon, name }) => (
+    <li>
+      <Brand icon={icon} size={26} />
+      {name}
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    min-height: 32px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+</style>

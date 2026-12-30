@@ -1,0 +1,77 @@
+<section id="two-ways" class="part">
+  <div class="wrap columns">
+    <div>
+      <h2>One platform, two ways in</h2>
+      <p class="lead">
+        People use the portal. Agents use MCP tools. Both run the same action, so a service made by
+        an agent is no different from one made by hand.
+      </p>
+    </div>
+    <div class="ways">
+      <div class="node">
+        <span class="display node-title">Portal</span>
+        <span class="node-detail">Backstage, for people</span>
+      </div>
+      <div class="node">
+        <span class="display node-title">Platform MCP</span>
+        <span class="node-detail">Tools, for agents</span>
+      </div>
+      <div class="join" aria-hidden="true"></div>
+      <div class="join" aria-hidden="true"></div>
+      <div class="node result">
+        <span class="display">Create a service</span>
+        <span class="node-detail">Repository, CI, image and deployment</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 72px;
+    align-items: center;
+  }
+
+  .ways {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+
+  .join {
+    width: 2px;
+    height: 48px;
+    margin-inline: auto;
+    background: linear-gradient(var(--line), var(--acc));
+  }
+
+  .result {
+    grid-column: 1 / -1;
+    align-items: center;
+    padding-block: 24px;
+    border-color: var(--acc);
+    background: var(--active);
+    box-shadow: 0 14px 60px -8px rgb(69 208 230 / 35%);
+    text-align: center;
+  }
+
+  .result .display {
+    font-size: 24px;
+  }
+
+  @media (max-width: 860px) {
+    .columns {
+      grid-template-columns: 1fr;
+    }
+
+    .ways {
+      column-gap: 12px;
+    }
+
+    .join {
+      height: 32px;
+    }
+  }
+</style>
