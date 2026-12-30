@@ -14,7 +14,7 @@ interface Props extends HTMLAttributes<'div'> {
 const { icon, title, detail, person = false, class: className, ...rest } = Astro.props;
 ---
 
-<div class:list={['node', { warm: person }, className]} {...rest}>
+<div class:list={['node', className]} {...rest}>
   <svg class="node-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
     {UI_ICONS[icon].map((d) => (
       <path d={d} />

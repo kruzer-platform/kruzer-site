@@ -18,7 +18,7 @@ Written on 2026-12-29 from `spec.md`, `design/`, and the current documentation o
 
 - very large two-line title in two colors, generous space, a darker background (`#050d16`), 1 px borders, pill-shaped buttons;
 - the loop is one continuous track with a light running along it, and the caption in the middle;
-- after seeing the loop (2026-12-30), Juank asked for a person icon instead of the mockup's "Person" label, and for more color: the title in two gradients, soft lights and a fine grid behind the hero, and each step lit in the tone of who acts, warm for people and cyan for agents. The other sections follow it;
+- after seeing the loop (2026-12-30), Juank asked for a person icon instead of the mockup's "Person" label, and for more color: a cyan gradient in the title, soft lights and a fine grid behind the hero, and a glow on the active step. A warm tone for people was tried and rejected: everything stays in the cyan family of `landing.png`. The other sections follow it;
 - the mockup lacks each node's icon and the line under the loop: the page has both.
 
 Same palette family, fonts, mark, copy and sections as the reference. Where this plan says "the design", it means the reference for copy and states, and `direction/` for looks.

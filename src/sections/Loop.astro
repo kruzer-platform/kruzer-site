@@ -99,10 +99,7 @@ const nodes: {
     >
       {nodes.map(({ id, from, way, ...node }) => (
         <>
-          <div
-            class:list={['link', way, from, { warm: node.person }]}
-            {...pieceAttributes(loop, from)}
-          />
+          <div class={`link ${way} ${from}`} {...pieceAttributes(loop, from)} />
           <Node class={`at-${id}`} {...node} {...pieceAttributes(loop, id)} />
         </>
       ))}

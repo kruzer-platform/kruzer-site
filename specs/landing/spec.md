@@ -22,7 +22,7 @@ Build and publish a one-page site that shows **Kruzer** as a piece of engineerin
 | Kruzer's facts | `kruzer-platform/docs/architecture.md` |
 
 - The reference file comes from a design tool. It uses that tool's own tags (`x-dc`, `sc-for`, `{{ }}`) and runtime, so **it does not open on its own**. Read it for markup, CSS, copy and state logic; do not ship its runtime or its tags.
-- Start from the **cyan** theme, and ignore the `amber` and `green` variants. Colors have a meaning (Juank, 2026-12-30): **cyan to blue for the agents, a warm tone for the people**.
+- Start from the **cyan** theme, and ignore the `amber` and `green` variants. **One color family**, as in `landing.png`: night blue, near-white text and cyan (Juank, 2026-12-30).
 - If this spec and the reference disagree on copy, the reference wins. On looks, `direction/` wins. On behavior, this spec wins.
 
 ## Scope

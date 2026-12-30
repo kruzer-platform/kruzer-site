@@ -5,8 +5,7 @@ import { LINKS } from '../config/site';
 <section>
   <div class="wrap">
     <h1>
-      <span class="people-line">People hold the helm.</span>{' '}
-      <span class="agents-line">Agents build the software.</span>
+      <span>People hold the helm.</span> <span class="agents-line">Agents build the software.</span>
     </h1>
     <div class="row">
       <p>
@@ -19,8 +18,7 @@ import { LINKS } from '../config/site';
 </section>
 
 <style>
-  /* Two soft lights, warm for people and blue for agents, over a fine grid. It reaches
-     behind the header. */
+  /* Soft cyan lights over a fine grid. They reach behind the header. */
   section {
     position: relative;
     isolation: isolate;
@@ -37,17 +35,15 @@ import { LINKS } from '../config/site';
 
   section::before {
     background:
-      radial-gradient(46% 78% at 88% 12%, rgb(60 120 255 / 30%), transparent),
-      radial-gradient(40% 60% at 62% 100%, rgb(69 208 230 / 14%), transparent),
-      radial-gradient(42% 70% at 0% 8%, rgb(255 160 80 / 17%), transparent);
+      radial-gradient(46% 78% at 88% 12%, rgb(69 208 230 / 20%), transparent),
+      radial-gradient(40% 60% at 62% 100%, rgb(69 208 230 / 9%), transparent);
   }
 
   @media (max-width: 860px) {
     section::before {
       background:
-        radial-gradient(130% 42% at 100% 0%, rgb(60 120 255 / 30%), transparent),
-        radial-gradient(120% 30% at 80% 100%, rgb(69 208 230 / 13%), transparent),
-        radial-gradient(90% 34% at 0% 16%, rgb(255 160 80 / 15%), transparent);
+        radial-gradient(130% 42% at 100% 0%, rgb(69 208 230 / 20%), transparent),
+        radial-gradient(120% 30% at 80% 100%, rgb(69 208 230 / 9%), transparent);
     }
   }
 
@@ -73,26 +69,14 @@ import { LINKS } from '../config/site';
     padding-bottom: 0.12em;
   }
 
-  .people-line,
   .agents-line {
     width: fit-content;
-    background: linear-gradient(95deg, var(--start), var(--end));
+    background: linear-gradient(95deg, var(--acc), var(--acc-light));
     background-clip: text;
     color: transparent;
   }
 
-  .people-line {
-    --start: var(--warm-light);
-    --end: var(--warm);
-  }
-
-  .agents-line {
-    --start: var(--acc);
-    --end: var(--blue);
-  }
-
   @media (forced-colors: active) {
-    .people-line,
     .agents-line {
       color: CanvasText;
     }

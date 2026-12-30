@@ -1,6 +1,6 @@
 #loop {
   border-top: 1px solid var(--edge);
-  background: radial-gradient(50% 55% at 50% 55%, rgb(60 110 255 / 13%), transparent);
+  background: radial-gradient(50% 55% at 50% 55%, rgb(69 208 230 / 8%), transparent);
   padding-block: clamp(52px, 6.2vw, 80px);
 }
 
@@ -198,7 +198,7 @@
   }
 
   #loop .node[data-state='on']::before {
-    background: var(--tone);
+    background: var(--acc);
   }
 
   #loop .link {
