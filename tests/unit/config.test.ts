@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LINKS, META, SITE_URL } from '../../src/config/site';
 
@@ -16,6 +16,19 @@ describe('configuration', () => {
   it('has an https site URL with no path, and https links', () => {
     expect(new URL(SITE_URL).origin).toBe(SITE_URL);
     for (const url of [SITE_URL, ...Object.values(LINKS)]) expect(url).toMatch(/^https:\/\//);
+  });
+
+  it('keeps the site URL in one place', () => {
+    const host = new URL(SITE_URL).host;
+    const files = ['src', 'public', 'astro.config.mjs', 'wrangler.jsonc'].flatMap((path) =>
+      statSync(path).isDirectory()
+        ? readdirSync(path, { recursive: true, encoding: 'utf8' }).map((file) => `${path}/${file}`)
+        : [path],
+    );
+    const holders = files.filter(
+      (file) => statSync(file).isFile() && readFileSync(file, 'utf8').includes(host),
+    );
+    expect(holders).toEqual(['src/config/site.ts']);
   });
 
   it('has a description that search engines show whole', () => {

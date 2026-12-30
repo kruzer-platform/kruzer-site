@@ -8,6 +8,7 @@ interface Props {
 }
 
 const { title = META.title } = Astro.props;
+const image = new URL(META.image.path, Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -19,7 +20,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={META.description} />
     <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content={META.themeColor} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kruzer" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={META.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content={String(META.image.width)} />
+    <meta property="og:image:height" content={String(META.image.height)} />
+    <meta property="og:image:alt" content={META.image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-text" preload />
   </head>

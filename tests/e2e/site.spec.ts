@@ -14,6 +14,39 @@ test('serves the page with its metadata and security headers', async ({ page }) 
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `${SITE_URL}/`);
 });
 
+test('has what a shared link and a search engine need', async ({ page, request }) => {
+  await page.goto('/');
+  const meta = (name: string) =>
+    page.locator(`meta[property="${name}"], meta[name="${name}"]`).getAttribute('content');
+  expect(await meta('og:title')).toBe(META.title);
+  expect(await meta('og:description')).toBe(META.description);
+  expect(await meta('description')).toBe(META.description);
+  expect(await meta('og:url')).toBe(`${SITE_URL}/`);
+  expect(await meta('og:image')).toBe(`${SITE_URL}${META.image.path}`);
+
+  const image = await (await request.get(META.image.path)).body();
+  // Width and height are in the header of every PNG.
+  expect([image.readUInt32BE(16), image.readUInt32BE(20)]).toEqual([1200, 630]);
+  expect(image.length).toBeLessThan(300 * 1024);
+
+  for (const path of ['/robots.txt', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png'])
+    expect((await request.get(path)).status(), path).toBe(200);
+  expect(await (await request.get('/robots.txt')).text()).not.toContain('Disallow');
+});
+
+test('can be used with only the keyboard', async ({ page }) => {
+  await page.goto('/');
+  const controls = await page.locator('a, button').count();
+  for (let i = 0; i < controls; i++) {
+    await page.keyboard.press('Tab');
+    const focused = page.locator(':focus');
+    await expect(focused).toHaveCount(1);
+    await expect(focused).toHaveCSS('outline-style', 'solid');
+    await expect(focused).toBeInViewport();
+  }
+  await expect(page.locator('footer a:focus')).toHaveCount(1);
+});
+
 test('answers an unknown path with our 404 page', async ({ page }) => {
   const response = await page.goto('/nope');
   expect(response?.status()).toBe(404);
