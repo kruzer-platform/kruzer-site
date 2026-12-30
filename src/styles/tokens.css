@@ -1,0 +1,12 @@
+/* The cyan theme. The unit test checks the contrast of every pair in use. */
+:root {
+  --bg: #050d16;
+  --card: #0a1825;
+  --active: #0f3140;
+  --line: #2c4d62;
+  --edge: #1d3547;
+  --ink: #eef7fb;
+  --mute: #9db4c3;
+  --acc: #45d0e6;
+  --on-ink: #04202a;
+}

@@ -1,0 +1,65 @@
+---
+import { LINKS } from '../config/site';
+---
+
+<section class="wrap">
+  <h1>
+    <span>People hold the helm.</span> <span class="second">Agents build the software.</span>
+  </h1>
+  <div class="row">
+    <p>
+      Kruzer is an AI software factory for teams that run many services. It takes in work, builds
+      it, ships it and watches it in production. What it finds there becomes the next task.
+    </p>
+    <a href={LINKS.organization}>Read the code</a>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(40px, 6.5vw, 84px) clamp(48px, 5.6vw, 72px);
+  }
+
+  h1 {
+    font-size: clamp(42px, 7.1vw, 92px);
+    letter-spacing: -0.025em;
+  }
+
+  span {
+    display: block;
+  }
+
+  .second {
+    color: var(--acc);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px 64px;
+    margin-top: 36px;
+  }
+
+  p {
+    max-width: 56ch;
+    color: var(--mute);
+    font-size: 19px;
+  }
+
+  a {
+    padding: 13px 26px;
+    border-radius: 99px;
+    background: var(--ink);
+    color: var(--on-ink);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a:hover {
+    background: var(--acc);
+    color: var(--on-ink);
+  }
+</style>
