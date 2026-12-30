@@ -1,13 +1,13 @@
-:root {
-  --bg: #050d16;
-  --ink: #eef7fb;
-  --mute: #9db4c3;
-}
+@import './tokens.css';
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -17,8 +17,56 @@ body {
   font: 17px/1.55 var(--font-text);
 }
 
+h1,
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: clamp(30px, 4.4vw, 54px);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
 a {
   color: inherit;
+}
+
+a:hover {
+  color: var(--acc);
+}
+
+:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1248px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .notice {
@@ -26,17 +74,14 @@ a {
   display: grid;
   align-content: center;
   gap: 16px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px;
 }
 
 .notice h1 {
-  margin: 0;
-  font: 600 clamp(42px, 7.1vw, 92px) / 1.05 var(--font-display);
+  font-size: clamp(42px, 7.1vw, 92px);
 }
 
-.notice p {
-  margin: 0;
-  color: var(--mute);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

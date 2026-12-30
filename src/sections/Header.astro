@@ -1,0 +1,61 @@
+---
+import Mark from '../components/Mark.astro';
+import { LINKS } from '../config/site';
+
+// A section joins the menu when it exists.
+const sections: { href: string; label: string }[] = [];
+---
+
+<header class="wrap">
+  <span class="display brand">
+    <Mark />
+    Kruzer
+  </span>
+  <nav aria-label="Main">
+    {sections.map(({ href, label }) => (
+      <a class="section" href={href}>
+        {label}
+      </a>
+    ))}
+    <a href={LINKS.organization}>GitHub</a>
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+  }
+
+  nav {
+    display: flex;
+    gap: 30px;
+    font-size: 15px;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .section {
+    color: var(--mute);
+  }
+
+  @media (max-width: 860px) {
+    .section {
+      display: none;
+    }
+  }
+</style>

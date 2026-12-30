@@ -25,7 +25,7 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
   - ESLint, Prettier, Vitest and Playwright with one real test each. `scripts/verify.mjs` runs the independent checks at the same time and prints only the output of what fails. `ci.yml` with the jobs `static`, `e2e` and `gitleaks`. PR template.
   - Verify: `verify` passes locally and CI is green. Each check is seen failing once: a type error, a lint error, a bad format, a failing test and a fake secret. `verify` exits with an error when any one of them fails.
 
-- [ ] **T4 — Cloudflare**
+- [x] **T4 — Cloudflare**
   - `wrangler.jsonc` and `public/_headers`.
   - 👤 Juank connects the repo in Cloudflare, once PR 1 is merged: its first build needs the project on `main`. What needs a real URL is checked in the next PR.
   - Verify: `npx wrangler deploy --dry-run` passes. The PR has a comment with its preview URL, which answers 200 with the headers of `_headers`. An unknown path answers 404 with our page. After the merge, the production URL answers. `SITE` holds that URL.
@@ -36,17 +36,15 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
 
 ## PR 2 — `landing/foundations` · colors, type and shared pieces
 
-- [ ] **T6 — Tokens, fonts and layout**
+- [x] **T6 — Tokens, fonts and layout**
   - The cyan theme's colors, the type scale, both fonts, the base layout, focus styles and the header.
   - Verify: contrast test of every text and background pair, at least 4.5:1. The browser requests only our own origin. The fonts load, and layout shift is below 0.05.
 
-- [ ] **T7 — Step engine**
+- [x] **T7 — Step engine**
   - `clock.ts`, `player.ts`, `main.ts` and the type of the definitions (plan §5).
   - Verify: unit tests with fake time: starts at step 1, 2.6 s per step, loops, pause and resume, reset on leaving, stop on a hidden tab. A definition that names an unknown piece fails the type check or a test.
 
-- [ ] **T8 — Shared pieces**
-  - `Node`, `Connector`, `Caption`, `PlayButton`, `StepList` and `Diagram`, with their `on`, `bad`, `off` and `todo` states. A test-only page shows them all; it is not published.
-  - Verify: axe finds nothing on that page. The caption's height is the same in every step at 360 and 1280 px. The production build does not contain the test page.
+- [x] **T8 — Shared pieces**: moved to PR 3, where the loop is their first real use, instead of a test page nobody sees. States other than `on` arrive with the diagram that needs them.
 
 ## PR 3 — `landing/loop` · the loop alone
 

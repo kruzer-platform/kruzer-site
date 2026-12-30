@@ -1,10 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import Footer from '../sections/Footer.astro';
+import Header from '../sections/Header.astro';
+import Hero from '../sections/Hero.astro';
 ---
 
 <Base>
-  <main class="notice">
-    <h1>Kruzer</h1>
-    <p>Kruzer is in active development. This page describes its design.</p>
+  <Header />
+  <main>
+    <Hero />
   </main>
+  <Footer />
 </Base>
