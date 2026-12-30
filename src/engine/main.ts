@@ -16,7 +16,10 @@ let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setPlaying(next: boolean) {
   playing = next;
   // From the first Play on, someone with reduced motion sees the animation, not the still frame.
-  if (playing) document.documentElement.toggleAttribute('data-live', true);
+  if (playing && !document.documentElement.hasAttribute('data-live')) {
+    document.documentElement.toggleAttribute('data-live', true);
+    for (const player of players.values()) player.reset();
+  }
   for (const button of buttons) {
     button.textContent = playing ? 'Pause' : 'Play';
     button.setAttribute('aria-label', playing ? 'Pause animations' : 'Play animations');

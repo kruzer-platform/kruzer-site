@@ -1,0 +1,199 @@
+#how .sample {
+  margin-top: 24px;
+  text-align: right;
+}
+
+/* Wide screens: one line from the task to the service. The two reviews hang from the pull
+   request, which leaves the title and the caption the corners on the left. */
+@media (min-width: 861px) {
+  #how .wrap {
+    display: grid;
+  }
+
+  #how h2,
+  #how .diagram {
+    grid-area: 1 / 1;
+  }
+
+  #how h2 {
+    align-self: start;
+    max-width: 38%;
+    font-size: clamp(30px, 3.7vw, 46px);
+  }
+
+  #how .diagram {
+    margin-top: 0;
+  }
+
+  #how .stage {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(130px, 200px) minmax(16px, 1fr)) minmax(130px, 200px);
+    grid-template-rows: auto 72px auto 72px auto;
+  }
+
+  #how .drawing {
+    display: contents;
+  }
+
+  #how .node {
+    padding-inline: 16px;
+  }
+
+  #how .caption {
+    grid-area: 4 / 1 / 6 / 5;
+    align-self: end;
+    padding-right: 24px;
+  }
+
+  #how .caption-texts p {
+    font-size: clamp(20px, 2.1vw, 26px);
+  }
+
+  #how .caption button {
+    margin-top: 18px;
+  }
+
+  #how .at-task {
+    grid-area: 3 / 1;
+  }
+
+  #how .at-to-sandbox {
+    grid-area: 3 / 2;
+  }
+
+  #how .at-sandbox {
+    grid-area: 3 / 3;
+  }
+
+  #how .at-to-pr {
+    grid-area: 3 / 4;
+  }
+
+  #how .at-pr {
+    grid-area: 3 / 5;
+  }
+
+  #how .at-reviewer {
+    grid-area: 1 / 5;
+  }
+
+  #how .at-from-reviewer {
+    grid-area: 2 / 5;
+  }
+
+  #how .at-from-person {
+    grid-area: 4 / 5;
+  }
+
+  #how .at-person {
+    grid-area: 5 / 5;
+  }
+
+  #how .at-to-argo {
+    grid-area: 3 / 6;
+  }
+
+  #how .at-argo {
+    grid-area: 3 / 7;
+  }
+
+  #how .at-to-service {
+    grid-area: 3 / 8;
+  }
+
+  #how .at-service {
+    grid-area: 3 / 9;
+  }
+}
+
+/* Phones: one path down. The two reviews sit side by side, and the way to production
+   passes between them. */
+@media (max-width: 860px) {
+  #how .drawing {
+    display: grid;
+    grid-template-rows: auto 22px auto 22px auto 22px auto 22px auto 22px auto;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+  }
+
+  #how .node {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 14px;
+    padding: 7px 14px;
+  }
+
+  #how .node-icon {
+    grid-row: 1 / 3;
+    align-self: center;
+    margin: 0;
+  }
+
+  #how .node-title {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  #how .link {
+    grid-column: 1 / -1;
+  }
+
+  #how :is(.at-reviewer, .at-person) {
+    display: flex;
+    grid-row: 7;
+    gap: 2px;
+  }
+
+  #how :is(.at-reviewer, .at-person) .node-icon {
+    display: none;
+  }
+
+  #how :is(.at-reviewer, .at-from-reviewer) {
+    grid-column: 1;
+  }
+
+  #how :is(.at-person, .at-from-person) {
+    grid-column: 2;
+  }
+
+  #how :is(.at-from-reviewer, .at-from-person) {
+    grid-row: 6;
+  }
+
+  #how .at-task {
+    grid-row: 1;
+  }
+
+  #how .at-to-sandbox {
+    grid-row: 2;
+  }
+
+  #how .at-sandbox {
+    grid-row: 3;
+  }
+
+  #how .at-to-pr {
+    grid-row: 4;
+  }
+
+  #how .at-pr {
+    grid-row: 5;
+  }
+
+  #how .at-to-argo {
+    grid-row: 6 / 9;
+  }
+
+  #how .at-argo {
+    grid-row: 9;
+  }
+
+  #how .at-to-service {
+    grid-row: 10;
+  }
+
+  #how .at-service {
+    grid-row: 11;
+  }
+}

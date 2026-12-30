@@ -4,12 +4,14 @@ import '../styles/diagram.css';
 
 interface Props {
   diagram: Diagram;
-  /** The text alternative: what each step shows, besides its caption. */
-  stepNames: readonly string[];
+  /** Text alternative: the name of each step, before its caption. */
+  stepNames?: readonly string[];
+  /** Text alternative: what a step shows and its caption does not say. */
+  extras?: readonly (string | undefined)[];
   label: string;
 }
 
-const { diagram, stepNames, label } = Astro.props;
+const { diagram, stepNames, extras, label } = Astro.props;
 const total = diagram.steps.length;
 ---
 
@@ -25,7 +27,12 @@ const total = diagram.steps.length;
     <div class="caption">
       <div class="caption-texts" aria-hidden="true">
         {diagram.steps.map(({ caption }, index) => (
-          <p {...stateAttributes(diagram.steps.map((_, at) => (at === index ? 'on' : undefined)))}>
+          <p
+            {...stateAttributes(
+              diagram.steps.map((_, at) => (at === index ? 'on' : undefined)),
+              diagram.still,
+            )}
+          >
             <span class="display count">
               Step {index + 1} of {total}
             </span>
@@ -44,7 +51,7 @@ const total = diagram.steps.length;
   <ol class="steps">
     {diagram.steps.map(({ caption }, index) => (
       <li>
-        <strong>{stepNames[index]}.</strong> {caption}
+        {stepNames && <strong>{stepNames[index]}.</strong>} {caption} {extras?.[index]}
       </li>
     ))}
   </ol>

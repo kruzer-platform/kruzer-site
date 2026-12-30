@@ -1,0 +1,56 @@
+---
+import Changing from '../components/Changing.astro';
+import Diagram from '../components/Diagram.astro';
+import Node from '../components/Node.astro';
+import { build, buildTexts } from '../diagrams/build';
+import { pieceAttributes } from '../diagrams/types';
+import '../styles/build.css';
+
+const { still } = build;
+const piece = (id: (typeof build.pieces)[number]) => ({
+  class: `at-${id}`,
+  ...pieceAttributes(build, id),
+});
+const link = (id: (typeof build.pieces)[number], ways: string) => ({
+  ...piece(id),
+  class: `link ${ways} at-${id}`,
+});
+---
+
+<section id="how" class="part">
+  <div class="wrap">
+    <h2>Build: from a task to production</h2>
+    <Diagram diagram={build} label="Build, step by step">
+      <Node
+        {...piece('task')}
+        icon="chat"
+        title="Approved task"
+        detail={'"Add a health check to orders"'}
+      />
+      <div {...link('to-sandbox', 'right m-down')}></div>
+      <Node {...piece('sandbox')} icon="box" title="Agent sandbox">
+        <Changing texts={buildTexts.sandbox} {still} />
+      </Node>
+      <div {...link('to-pr', 'right m-down')}></div>
+      <Node {...piece('pr')} icon="branch" title="Pull request">
+        <Changing texts={buildTexts.pr} {still} />
+      </Node>
+      <div {...link('from-reviewer', 'down m-up')}></div>
+      <Node
+        {...piece('reviewer')}
+        icon="search"
+        title="Review agent"
+        detail="Comments, never approves"
+      />
+      <div {...link('from-person', 'up m-up')}></div>
+      <Node {...piece('person')} icon="person" title="A person" detail="Approves and merges" />
+      <div {...link('to-argo', 'right m-down')}></div>
+      <Node {...piece('argo')} icon="sync" title="Argo CD" detail="Syncs from Git" />
+      <div {...link('to-service', 'right m-down')}></div>
+      <Node {...piece('service')} icon="server" title="Service">
+        <Changing texts={buildTexts.service} {still} />
+      </Node>
+    </Diagram>
+    <p class="sample">Example run</p>
+  </div>
+</section>

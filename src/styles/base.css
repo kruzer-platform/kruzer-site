@@ -60,6 +60,27 @@ a:hover {
   padding-inline: 24px;
 }
 
+.part {
+  border-top: 1px solid var(--edge);
+  padding-block: clamp(52px, 6.2vw, 80px);
+}
+
+.part:nth-child(even) {
+  background: radial-gradient(50% 55% at 50% 55%, rgb(69 208 230 / 8%), transparent);
+}
+
+.lead {
+  max-width: 62ch;
+  margin-top: 18px;
+  color: var(--mute);
+  font-size: 18px;
+}
+
+.sample {
+  color: var(--mute);
+  font-size: 14px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

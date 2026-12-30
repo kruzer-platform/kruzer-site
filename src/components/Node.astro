@@ -6,7 +6,8 @@ import Person from './Person.astro';
 interface Props extends HTMLAttributes<'div'> {
   icon: UiIcon;
   title: string;
-  detail: string;
+  /** A text that changes goes in the slot instead. */
+  detail?: string;
   /** A person can decide here. */
   person?: boolean;
 }
@@ -21,6 +22,8 @@ const { icon, title, detail, person = false, class: className, ...rest } = Astro
     ))}
   </svg>
   <span class="display node-title">{title}</span>
-  <span class="node-detail">{detail}</span>
+  <span class="node-detail">
+    <slot>{detail}</slot>
+  </span>
   {person && <Person />}
 </div>
