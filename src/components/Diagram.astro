@@ -9,9 +9,11 @@ interface Props {
   /** Text alternative: what a step shows and its caption does not say. */
   extras?: readonly (string | undefined)[];
   label: string;
+  /** Text alternative: what the drawing says apart from its steps. */
+  summary?: string;
 }
 
-const { diagram, stepNames, extras, label } = Astro.props;
+const { diagram, stepNames, extras, label, summary } = Astro.props;
 const total = diagram.steps.length;
 ---
 
@@ -48,10 +50,12 @@ const total = diagram.steps.length;
       <slot />
     </div>
   </div>
+  {summary && <p class="sr-only">{summary}</p>}
   <ol class="steps">
     {diagram.steps.map(({ caption }, index) => (
       <li>
-        {stepNames && <strong>{stepNames[index]}.</strong>} {caption} {extras?.[index]}
+        {stepNames && <strong>{stepNames[index]}.</strong>}{' '}
+        {caption + (/[.?]$/.test(caption) ? '' : '.')} {extras?.[index]}
       </li>
     ))}
   </ol>

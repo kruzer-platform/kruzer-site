@@ -1,0 +1,48 @@
+---
+import Diagram from '../components/Diagram.astro';
+import { fields, intake } from '../diagrams/intake';
+import { pieceAttributes } from '../diagrams/types';
+import '../styles/intake.css';
+
+const sources = ['Slack', 'GitHub Issues', 'Jira', 'Sonar', 'SRE agent'];
+---
+
+<section id="intake" class="part">
+  <div class="wrap">
+    <h2>Intake: from a signal to an approved task</h2>
+    <p class="lead">
+      All work comes in through one door, whether a person or an agent asks for it. Nothing reaches
+      the runtime without context and an authorization.
+    </p>
+    <Diagram
+      diagram={intake}
+      label="Intake, step by step"
+      summary={`Example task: Add a health check to orders. It can come from ${sources.join(', ')}.`}
+      stepNames={fields.map(({ name }) => name)}
+      extras={fields.map(({ value }) => `In the example: ${value}.`)}
+    >
+      <div class="sources">
+        {sources.map((name, index) => (
+          <>
+            <div class="node source" {...(index === 0 ? pieceAttributes(intake, 'slack') : {})}>
+              <span class="display">{name}</span>
+            </div>
+            <div class="link right" {...(index === 0 ? pieceAttributes(intake, 'to-task') : {})} />
+          </>
+        ))}
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <span class="display panel-title">Add a health check to orders</span>
+          <span class="sample">Example task</span>
+        </div>
+        {fields.map(({ id, name, value }) => (
+          <div class="field" {...pieceAttributes(intake, id)}>
+            <span class="display">{name}</span>
+            <span class="value">{value}</span>
+          </div>
+        ))}
+      </div>
+    </Diagram>
+  </div>
+</section>

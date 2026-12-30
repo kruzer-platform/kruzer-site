@@ -27,6 +27,7 @@
 
   #how .stage {
     display: grid;
+    gap: 0;
     grid-template-columns: repeat(4, minmax(130px, 200px) minmax(16px, 1fr)) minmax(130px, 200px);
     grid-template-rows: auto 72px auto 72px auto;
   }
@@ -40,6 +41,7 @@
   }
 
   #how .caption {
+    display: block;
     grid-area: 4 / 1 / 6 / 5;
     align-self: end;
     padding-right: 24px;

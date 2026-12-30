@@ -1,12 +1,15 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { build } from '../../src/diagrams/build';
+import { close, moments } from '../../src/diagrams/close';
+import { intake } from '../../src/diagrams/intake';
 import { loop } from '../../src/diagrams/loop';
 import { rogue } from '../../src/diagrams/rogue';
+import { services } from '../../src/diagrams/services';
 
 const STEP = 2600;
 /** Every animation of the page follows the same rules. */
-for (const current of [loop, build, rogue]) {
+for (const current of [loop, services, intake, build, close, rogue]) {
   test.describe(current.id, () => {
     const diagram = (page: Page) => page.locator(`#${current.id}`);
     const caption = (page: Page) => diagram(page).locator('.caption-texts p[data-state=on]');
@@ -15,6 +18,15 @@ for (const current of [loop, build, rogue]) {
         element.scrollIntoView({ block: 'center', behavior: 'instant' }),
       );
     const hide = (page: Page) => page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    /** Every step can be read at once: in the list, or in the cards of the incident. */
+    const expectSteps = async (page: Page) => {
+      if (current === close) {
+        for (const { does } of moments)
+          await expect(diagram(page).locator('.moments').getByText(does)).toBeVisible();
+        return;
+      }
+      expect((await diagram(page).locator('ol').boundingBox())?.height).toBeGreaterThan(100);
+    };
     const running = (page: Page) => expect(diagram(page)).toHaveAttribute('data-running', '');
     const stopped = (page: Page) => expect(diagram(page)).not.toHaveAttribute('data-running');
 
@@ -38,13 +50,15 @@ for (const current of [loop, build, rogue]) {
           );
           await expect(caption(page)).toContainText(step.caption);
           for (const [kind, isLink] of [
-            ['node', false],
+            ['node, .field', false],
             ['link', true],
           ] as const) {
-            const lit = Object.keys(step.pieces).filter((id) => /^(to|from)-/.test(id) === isLink);
+            const lit = Object.entries(step.pieces).filter(
+              ([id, state]) => state !== 'todo' && /^(to|from)-/.test(id) === isLink,
+            );
             await expect(
               diagram(page).locator(
-                `.${kind}:is([data-state=on], [data-state=bad], [data-state=off])`,
+                `:is(.${kind}):is([data-state=on], [data-state=bad], [data-state=off])`,
               ),
             ).toHaveCount(lit.length);
           }
@@ -108,9 +122,12 @@ for (const current of [loop, build, rogue]) {
         await show(page);
         await page.clock.runFor(STEP * 3);
         await stopped(page);
-        await expect(diagram(page).locator('.caption-texts')).toBeHidden();
-        expect((await diagram(page).locator('ol').boundingBox())?.height).toBeGreaterThan(100);
-        await diagram(page).getByRole('button', { name: 'Play animations' }).click();
+        await expect(caption(page)).toBeHidden();
+        await expectSteps(page);
+        const button = diagram(page).getByRole('button', { name: 'Play animations' });
+        const before = await diagram(page).boundingBox();
+        await button.click();
+        expect(await diagram(page).boundingBox(), 'Play moves nothing').toEqual(before);
         await running(page);
         await expect(caption(page)).toBeVisible();
         await page.clock.runFor(STEP);
@@ -124,7 +141,7 @@ for (const current of [loop, build, rogue]) {
       test('shows the drawing and the list of steps, and no button', async ({ page }) => {
         await page.goto('/');
         await expect(diagram(page).locator('.node').first()).toBeVisible();
-        expect((await diagram(page).locator('ol').boundingBox())?.height).toBeGreaterThan(100);
+        await expectSteps(page);
         await expect(diagram(page).locator('button')).toBeHidden();
       });
     });
@@ -152,7 +169,7 @@ for (const current of [loop, build, rogue]) {
           );
           // The active node and its caption are both inside the screen, and nothing covers another.
           const active = await diagram(page)
-            .locator('.node:is([data-state=on], [data-state=bad], [data-state=off])')
+            .locator(':is(.node, .field):is([data-state=on], [data-state=bad], [data-state=off])')
             .all();
           expect(active.length).toBeGreaterThan(0);
           for (const shown of [...active, caption(page)]) {
@@ -163,7 +180,7 @@ for (const current of [loop, build, rogue]) {
           tops.add(
             await diagram(page).evaluate((root) => {
               const top = root.getBoundingClientRect().top;
-              return [...root.querySelectorAll('.node, .link')]
+              return [...root.querySelectorAll('.node, .link, .field, .panel, .chart')]
                 .map((piece) => Math.round(piece.getBoundingClientRect().top - top))
                 .join();
             }),
@@ -175,7 +192,7 @@ for (const current of [loop, build, rogue]) {
         const problems = await diagram(page).evaluate((root) => {
           const found: string[] = [];
           const rect = (element: Element) => element.getBoundingClientRect();
-          const nodes = [...root.querySelectorAll('.node')];
+          const nodes = [...root.querySelectorAll('.node, .field')];
           const title = root.closest('section')?.querySelector('h2');
           const caption = root.querySelector('.caption');
           // On a phone the caption slides over the drawing on purpose.
@@ -233,12 +250,40 @@ function maxDifference(page: Page, one: Buffer, other: Buffer) {
   );
 }
 
+test('two diagrams on screen keep their own clocks', async ({ page }) => {
+  await page.clock.install();
+  await page.setViewportSize({ width: 1280, height: 2400 });
+  await page.goto('/');
+  const at = (id: string) => page.locator(`#${id} .caption-texts p[data-state=on]`);
+  // The second diagram is right under the band where animations run, and then enters it.
+  await page.evaluate((id) => {
+    const top = document.getElementById(id)?.getBoundingClientRect().top ?? 0;
+    scrollBy({ top: top - 1700, behavior: 'instant' });
+  }, intake.id);
+  await expect(page.locator(`#${services.id}`)).toHaveAttribute('data-running', '');
+  await expect(page.locator(`#${intake.id}`)).not.toHaveAttribute('data-running');
+  await page.clock.runFor(STEP);
+  await page.evaluate(() => scrollBy({ top: 100, behavior: 'instant' }));
+  await expect(page.locator(`#${intake.id}`)).toHaveAttribute('data-running', '');
+  await expect(at(services.id)).toContainText('Step 2');
+  await expect(at(intake.id)).toContainText('Step 1');
+  await page.clock.runFor(STEP);
+  await expect(at(services.id)).toContainText('Step 3');
+  await expect(at(intake.id)).toContainText('Step 2');
+});
+
 test('without motion, a diagram rests in its complete state', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  for (const text of ['Tests passed', 'Merged', 'New version live', 'Working'])
+  for (const text of [
+    'Tests passed',
+    'Merged',
+    'New version live',
+    'Working',
+    'In the runtime queue',
+  ])
     await expect(page.getByText(text, { exact: true })).toBeVisible();
-  await expect(page.locator('.caption-texts').first()).toBeHidden();
+  await expect(page.locator('.caption-texts p[data-state=on]').first()).toBeHidden();
 });
 
 test('the same step and progress always give the same frame', async ({ page }) => {

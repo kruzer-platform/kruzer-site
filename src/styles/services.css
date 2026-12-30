@@ -1,0 +1,118 @@
+#services .template {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 14px;
+  align-content: center;
+  padding: 12px 18px;
+}
+
+#services .brand-icon {
+  grid-row: 1 / 3;
+  align-self: center;
+}
+
+#services .templates {
+  display: grid;
+  gap: 12px;
+}
+
+#services .projects {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 26px;
+  padding: 6px 24px 24px;
+}
+
+#services .projects .display {
+  display: block;
+  margin-top: 14px;
+  font-size: 17px;
+}
+
+#services .tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+#services .tiles i {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: #16303f;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+
+#services .tiles i[data-state='on'] {
+  background: var(--acc);
+  box-shadow: 0 0 12px rgb(69 208 230 / 45%);
+}
+
+@media (min-width: 861px) {
+  #services .drawing {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+  }
+}
+
+/* Phones: compact templates, and each project is a wide strip. */
+@media (max-width: 860px) {
+  #services .templates {
+    gap: 6px;
+  }
+
+  #services .template {
+    grid-template-columns: 20px auto 1fr;
+    gap: 10px;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 14px;
+  }
+
+  #services .brand-icon {
+    grid-row: auto;
+    width: 20px;
+    height: 20px;
+  }
+
+  #services .node-title {
+    font-size: 16px;
+  }
+
+  #services .node-detail {
+    font-size: 13px;
+    text-align: right;
+  }
+
+  #services .panel {
+    margin-top: 14px;
+  }
+
+  #services .projects {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 0 14px 16px;
+  }
+
+  #services .projects > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 5px;
+  }
+
+  #services .projects .display {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  #services .tiles {
+    grid-template-columns: repeat(25, 1fr);
+    gap: 3px;
+  }
+
+  #services .tiles i {
+    border-radius: 2px;
+  }
+}

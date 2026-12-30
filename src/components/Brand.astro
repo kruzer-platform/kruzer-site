@@ -1,0 +1,15 @@
+---
+import { BRAND_ICONS, type BrandIconName } from '../icons/brand';
+
+interface Props {
+  icon: BrandIconName;
+  size?: number;
+}
+
+const { icon, size = 28 } = Astro.props;
+const { path, color } = BRAND_ICONS[icon];
+---
+
+<svg class="brand-icon" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+  <path d={path} fill={color}></path>
+</svg>

@@ -71,16 +71,16 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
 
 ## PR 5 — `landing/services-intake-close` · the other three
 
-- [ ] **T14 — Designed for companies with many services**
+- [x] **T14 — Designed for companies with many services**
   - Verify: on desktop, 250 squares with the same mix per project as the reference, and the same ones lit. At 360 px, the five strips fit without scrolling sideways. Screenshots of the phone version with all the squares and with fewer, larger ones; the better-looking one stays.
 
-- [ ] **T15 — Intake**
+- [x] **T15 — Intake**
   - Verify: the seven fields fill one by one. Without JavaScript and with reduced motion all are filled.
 
-- [ ] **T16 — Close, and its three limits**
+- [x] **T16 — Close, and its three limits**
   - Verify: the six steps match their points on the chart. The chart has a text alternative.
 
-- [ ] **T17 — All the animations together**
+- [x] **T17 — All the animations together**
   - Verify: the tests of T11 run on the six diagrams. Each has a reachable Pause button (plan Q6). Two diagrams on screen keep separate clocks.
 
 ## PR 6 — `landing/static-sections` · the rest of the page

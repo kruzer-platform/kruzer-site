@@ -1,0 +1,59 @@
+---
+import Brand from '../components/Brand.astro';
+import Diagram from '../components/Diagram.astro';
+import { catalog, services } from '../diagrams/services';
+import { pieceAttributes } from '../diagrams/types';
+import '../styles/services.css';
+
+const templates = [
+  { id: 'go', name: 'Go', detail: 'Backends and APIs' },
+  { id: 'react', name: 'React', detail: 'Frontends' },
+  { id: 'job', name: 'Jobs', detail: 'Scheduled or background' },
+  { id: 'mcp', name: 'MCP server', detail: 'Tools for agents' },
+  { id: 'plus', name: 'Your own', detail: 'Any language or framework' },
+] as const;
+---
+
+<section id="services" class="part">
+  <div class="wrap">
+    <h2>Designed for companies with many services</h2>
+    <p class="lead">
+      Frontends, backends, jobs and MCP servers, across as many projects as you need. Each one
+      starts from a template, so they all share the same tests, delivery, docs and metrics.
+    </p>
+    <Diagram
+      diagram={services}
+      label="The catalog, template by template"
+      summary={`One catalog, every project. Example company, one square per service, in ${catalog.length} projects: ${catalog.map(({ name }) => name).join(', ')}. The services made from the current template are highlighted.`}
+      stepNames={templates.map(({ name, detail }) => `${name}: ${detail}`)}
+    >
+      <div class="templates">
+        {templates.map(({ id, name, detail }) => (
+          <div class="node template" {...pieceAttributes(services, id)}>
+            <Brand icon={id} />
+            <span class="display node-title">{name}</span>
+            <span class="node-detail">{detail}</span>
+          </div>
+        ))}
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <span class="display panel-title">One catalog, every project</span>
+          <span class="sample">Example company, one square per service</span>
+        </div>
+        <div class="projects">
+          {catalog.map((project) => (
+            <div>
+              <div class="tiles">
+                {project.services.map((template) => (
+                  <i {...pieceAttributes(services, template)} />
+                ))}
+              </div>
+              <span class="display">{project.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Diagram>
+  </div>
+</section>

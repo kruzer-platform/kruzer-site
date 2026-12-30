@@ -1,0 +1,93 @@
+---
+import Diagram from '../components/Diagram.astro';
+import { close, moments } from '../diagrams/close';
+import { pieceAttributes } from '../diagrams/types';
+import '../styles/close.css';
+
+const line =
+  'M0 162 L14 158 L28 161 L40 140 L50 100 L70 58 L95 34 L120 46 L150 40 L180 52 L210 36 L250 48 L285 32 L320 44 L350 38 L385 50 L420 36 L450 48 L472 44 L488 80 L505 132 L522 156 L550 160 L575 157 L600 161';
+const agents = [
+  {
+    name: 'SRE agent',
+    does: 'Reads metrics, logs and alerts. It starts from a symptom and looks for the cause.',
+  },
+  {
+    name: 'Quality agent',
+    does: 'Reads Sonar findings. The problem is in the code, usually with a file and a line.',
+  },
+];
+const limits = [
+  {
+    name: "Whoever detects doesn't fix",
+    why: 'The SRE agent opens tickets. It never authorizes them or touches production.',
+  },
+  {
+    name: 'Two failed fixes, then a person',
+    why: "The same problem can't keep agents busy forever.",
+  },
+  {
+    name: 'A cap for every service',
+    why: 'Each one has a budget and a maximum number of open tasks.',
+  },
+];
+---
+
+<section id="close" class="part">
+  <div class="wrap">
+    <h2>Close: from production to a new task</h2>
+    <p class="lead">
+      Kruzer looks after what it has already built. Two agents turn problems into tasks, and each
+      one waits for a signal before it starts.
+    </p>
+    <ul class="agents">
+      {agents.map(({ name, does }) => (
+        <li>
+          <h3>{name}</h3>
+          <p>{does}</p>
+        </li>
+      ))}
+    </ul>
+    <Diagram
+      diagram={close}
+      label="An incident, step by step"
+      summary="Example incident. The error rate rises past the alert threshold, stays high while the agent investigates, and returns to normal after the fix."
+      extras={moments.map(({ does }) => does)}
+    >
+      <div class="chart-head sample">
+        <span>Error rate of a service, dashed line is the alert threshold</span>
+        <span>Example incident</span>
+      </div>
+      <div class="chart">
+        <svg viewBox="0 0 600 200" preserveAspectRatio="none">
+          <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#45d0e6" stop-opacity="0.32"></stop>
+            <stop offset="1" stop-color="#45d0e6" stop-opacity="0"></stop>
+          </linearGradient>
+          <path d={`${line} L600 200 L0 200 Z`} fill="url(#chart-fill)"></path>
+          <path class="threshold" d="M0 100 H600"></path>
+          <path class="rate" d={line}></path>
+        </svg>
+        {moments.map(({ id }) => (
+          <i class={`dot dot-${id}`} {...pieceAttributes(close, id)} />
+        ))}
+      </div>
+      <div class="moments">
+        {moments.map(({ id, name, does }) => (
+          <div class="node" {...pieceAttributes(close, id)}>
+            <span class="display node-title">{name}</span>
+            <span class="node-detail">{does}</span>
+          </div>
+        ))}
+      </div>
+    </Diagram>
+    <h3 class="limits-title">Three limits keep it under control</h3>
+    <ul class="limits">
+      {limits.map(({ name, why }) => (
+        <li>
+          <h4>{name}</h4>
+          <p>{why}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

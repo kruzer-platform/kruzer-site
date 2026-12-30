@@ -67,19 +67,6 @@
     --to: -50%, 0%;
   }
 
-  #safety .stage {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 32px;
-  }
-
-  #safety .caption {
-    display: flex;
-    gap: 24px;
-    align-items: center;
-    justify-content: space-between;
-  }
-
   #safety :is(.at-models, .at-to-models) {
     grid-row: 1;
   }
