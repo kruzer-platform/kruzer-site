@@ -1,0 +1,42 @@
+:root {
+  --bg: #050d16;
+  --ink: #eef7fb;
+  --mute: #9db4c3;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 var(--font-text);
+}
+
+a {
+  color: inherit;
+}
+
+.notice {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.notice h1 {
+  margin: 0;
+  font: 600 clamp(42px, 7.1vw, 92px) / 1.05 var(--font-display);
+}
+
+.notice p {
+  margin: 0;
+  color: var(--mute);
+}

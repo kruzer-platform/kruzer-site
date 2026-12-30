@@ -10,24 +10,24 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
 
 ## First commit — on `main`, before it is protected
 
-- [ ] **T1 — Create the repo** (plan Q10)
+- [x] **T1 — Create the repo** (plan Q10)
   - `git init`, with `.gitignore`, `.gitleaks.toml`, `.githooks/`, `CLAUDE.md`, a short `README.md` and `specs/`. gitleaks runs before the commit. The repo's own Git config uses Juank's GitHub noreply address, because commit emails are public.
   - Create `kruzer-platform/kruzer-site`: public, with the topic `kruzer-platform-component`. Push. Merge options: squash only, delete the branch on merge.
   - Verify: `gitleaks git` is clean. `git log --format='%ae %ce'` shows only the noreply address, and no file contains a personal email. `git ls-files` lists only the expected files. A test file with a fake key is rejected by the hook. The repo is public and has the topic.
 
 ## PR 1 — `landing/scaffold` · an empty page online
 
-- [ ] **T2 — Astro project**
+- [x] **T2 — Astro project**
   - `package.json` with the exact versions of plan §7, lockfile, `.nvmrc`, `tsconfig.json` (strict), `astro.config.mjs`, `src/config/site.ts`, and a page with only the title and the footer notice. `404.astro`.
   - Verify: `npm ci && npm run build` works from a clean clone on Node 24. No version in `package.json` has `^` or `~`.
 
-- [ ] **T3 — `npm run verify` and CI**
+- [x] **T3 — `npm run verify` and CI**
   - ESLint, Prettier, Vitest and Playwright with one real test each. `scripts/verify.mjs` runs the independent checks at the same time and prints only the output of what fails. `ci.yml` with the jobs `static`, `e2e` and `gitleaks`. PR template.
   - Verify: `verify` passes locally and CI is green. Each check is seen failing once: a type error, a lint error, a bad format, a failing test and a fake secret. `verify` exits with an error when any one of them fails.
 
 - [ ] **T4 — Cloudflare**
   - `wrangler.jsonc` and `public/_headers`.
-  - 👤 Juank connects the repo in Cloudflare (steps in the PR).
+  - 👤 Juank connects the repo in Cloudflare, once PR 1 is merged: its first build needs the project on `main`. What needs a real URL is checked in the next PR.
   - Verify: `npx wrangler deploy --dry-run` passes. The PR has a comment with its preview URL, which answers 200 with the headers of `_headers`. An unknown path answers 404 with our page. After the merge, the production URL answers. `SITE` holds that URL.
 
 - [ ] **T5 — Protect `main`**
