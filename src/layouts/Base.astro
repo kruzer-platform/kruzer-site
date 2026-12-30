@@ -1,0 +1,29 @@
+---
+import { Font } from 'astro:assets';
+import { META } from '../config/site';
+import '../styles/base.css';
+
+interface Props {
+  title?: string;
+}
+
+const { title = META.title } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={META.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-text" preload />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
