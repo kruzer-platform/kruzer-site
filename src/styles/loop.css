@@ -1,5 +1,6 @@
 #loop {
   border-top: 1px solid var(--edge);
+  background: radial-gradient(50% 55% at 50% 55%, rgb(60 110 255 / 13%), transparent);
   padding-block: clamp(52px, 6.2vw, 80px);
 }
 
@@ -10,7 +11,7 @@
 .people {
   display: flex;
   gap: 12px;
-  align-items: baseline;
+  align-items: start;
   margin-top: 36px;
   color: var(--mute);
   font-size: 16px;
@@ -128,14 +129,15 @@
 
   #loop .caption {
     position: sticky;
-    z-index: 1;
+    z-index: 2;
     top: 0;
     display: flex;
     gap: 14px;
     align-items: center;
     justify-content: space-between;
     padding-block: 8px 10px;
-    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
   }
 
   #loop .caption-texts p {
@@ -157,6 +159,7 @@
   }
 
   #loop .node {
+    z-index: 1;
     display: grid;
     grid-template-columns: auto 1fr;
     grid-column: 2;
@@ -178,9 +181,7 @@
   }
 
   #loop .node .person {
-    top: 6px;
-    right: 10px;
-    padding: 3px 8px;
+    top: calc(50% - 11px);
   }
 
   /* The stop of each node on the rail. */
@@ -197,7 +198,7 @@
   }
 
   #loop .node[data-state='on']::before {
-    background: var(--acc);
+    background: var(--tone);
   }
 
   #loop .link {

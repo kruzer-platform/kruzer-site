@@ -9,4 +9,13 @@
   --mute: #9db4c3;
   --acc: #45d0e6;
   --on-ink: #04202a;
+
+  /* Two families with a meaning: cyan to blue is the agents, warm is the people. */
+  --blue: #6c9dff;
+  --warm: #ffb45e;
+  --warm-light: #ffdba6;
+  --active-warm: #3a2814;
+
+  /* The brightest point of the glow behind the text, for the contrast test. */
+  --glow: #14305f;
 }

@@ -35,31 +35,43 @@
   line-height: 1.35;
 }
 
+/* The tone of a step: cyan when an agent acts, warm when a person can decide. */
+.node,
+.link {
+  --tone: var(--acc);
+  --tone-bg: var(--active);
+}
+
+.node.warm,
+.link.warm {
+  --tone: var(--warm);
+  --tone-bg: var(--active-warm);
+}
+
 .node[data-state='on'] {
-  border-color: var(--acc);
-  background: var(--active);
-  box-shadow: 0 0 0 5px rgb(69 208 230 / 12%);
+  border-color: var(--tone);
+  background: var(--tone-bg);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--tone) 13%, transparent),
+    0 14px 60px -8px color-mix(in srgb, var(--tone) 45%, transparent);
 }
 
 .node[data-state='on'] .node-icon {
-  stroke: var(--acc);
+  stroke: var(--tone);
 }
 
 .person {
   flex: none;
-  padding: 4px 9px;
-  border: 1px solid var(--acc);
-  border-radius: 99px;
-  background: var(--bg);
-  color: var(--acc);
-  font-size: 12px;
-  line-height: 1;
+  fill: none;
+  stroke: var(--warm);
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
 .node .person {
   position: absolute;
   top: 16px;
-  right: 14px;
+  right: 16px;
 }
 
 /* A line between two nodes. A light with a tail runs along it, once per step. */
@@ -78,7 +90,7 @@
 
 .link::before {
   inset: 0;
-  background: linear-gradient(var(--toward), transparent 30%, var(--acc));
+  background: linear-gradient(var(--toward), transparent 30%, var(--tone));
 }
 
 .link::after {

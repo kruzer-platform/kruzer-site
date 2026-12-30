@@ -92,12 +92,17 @@ const nodes: {
     <h2>The factory is a closed loop</h2>
     <Diagram
       diagram={loop}
-      stepNames={nodes.map(({ title }) => title)}
+      stepNames={nodes.map(({ title, person }) =>
+        person ? `${title} (a person can decide here)` : title,
+      )}
       label="The loop, step by step"
     >
       {nodes.map(({ id, from, way, ...node }) => (
         <>
-          <div class={`link ${way} ${from}`} {...pieceAttributes(loop, from)} />
+          <div
+            class:list={['link', way, from, { warm: node.person }]}
+            {...pieceAttributes(loop, from)}
+          />
           <Node class={`at-${id}`} {...node} {...pieceAttributes(loop, id)} />
         </>
       ))}

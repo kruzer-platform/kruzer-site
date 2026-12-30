@@ -26,6 +26,13 @@ it.each([
   ['acc', 'bg'],
   ['on-ink', 'ink'],
   ['on-ink', 'acc'],
+  ['ink', 'glow'],
+  ['mute', 'glow'],
+  ['acc', 'glow'],
+  ['blue', 'glow'],
+  ['warm', 'glow'],
+  ['ink', 'active-warm'],
+  ['mute', 'active-warm'],
 ])('%s on %s has a contrast of at least 4.5:1', (text, background) => {
   const [light = 0, dark = 0] = [luminance(text), luminance(background)].sort((a, b) => b - a);
   expect((light + 0.05) / (dark + 0.05)).toBeGreaterThanOrEqual(4.5);

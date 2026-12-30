@@ -18,7 +18,7 @@ Written on 2026-12-29 from `spec.md`, `design/`, and the current documentation o
 
 - very large two-line title in two colors, generous space, a darker background (`#050d16`), 1 px borders, pill-shaped buttons;
 - the loop is one continuous track with a light running along it, and the caption in the middle;
-- a "Person" label instead of the small icon;
+- after seeing the loop (2026-12-30), Juank asked for a person icon instead of the mockup's "Person" label, and for more color: the title in two gradients, soft lights and a fine grid behind the hero, and each step lit in the tone of who acts, warm for people and cyan for agents. The other sections follow it;
 - the mockup lacks each node's icon and the line under the loop: the page has both.
 
 Same palette family, fonts, mark, copy and sections as the reference. Where this plan says "the design", it means the reference for copy and states, and `direction/` for looks.
@@ -55,7 +55,7 @@ Approving the plan approves these.
 | D6 | Versions at least 7 days old when adopted | A cheap guard against a compromised release. Several packages had releases on the day of this plan |
 | D7 | Two Devicon files copied into the repo, not the package | The package has 2,366 files, and its download took minutes; only Slack and Loki are needed. They are copied with their source, version and MIT license |
 | D8 | IBM Plex Sans as one **variable** file; Chakra Petch only in weight 600 | 49 KB instead of 77 KB in three files. The design loads Chakra Petch 500 but never uses it |
-| D9 | The dot travels in **1.3 s**, not 1.1 s | Two whole trips per 2.6 s step, so the GIF loops without a jump |
+| D9 | The light travels **once per step, in 1.5 s** | As in the approved mockup. It ends before the step does, so the GIF loops without a jump |
 | D10 | In the two **static** diagrams (sections 8 and 9) the dots stay still | The spec does not list them as animations. In the design they move forever, with no clock or pause |
 | D11 | The "Destroyed" sandbox uses a dashed border and muted text, not 45% opacity | With that opacity the text contrast is 3.9:1 and 2.7:1, below the required 4.5:1 |
 | D12 | SEO is measured on production, not on a preview | Cloudflare adds `X-Robots-Tag: noindex` to every preview, which is good for us but lowers Lighthouse's SEO score |
