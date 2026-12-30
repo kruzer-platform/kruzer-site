@@ -1,8 +1,8 @@
 /**
  * The only place that holds the site's URL and its links.
- * SITE_URL is the future custom domain until Cloudflare gives the site its first URL (T4).
+ * SITE_URL is Cloudflare's free URL. The custom domain, kruzer.app, will replace it.
  */
-export const SITE_URL = 'https://kruzer.app';
+export const SITE_URL = 'https://kruzer-site.kruzer-platform.workers.dev';
 
 export const LINKS = {
   organization: 'https://github.com/kruzer-platform',

@@ -30,7 +30,7 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
   - 👤 Juank connects the repo in Cloudflare, once PR 1 is merged: its first build needs the project on `main`. What needs a real URL is checked in the next PR.
   - Verify: `npx wrangler deploy --dry-run` passes. The PR has a comment with its preview URL, which answers 200 with the headers of `_headers`. An unknown path answers 404 with our page. After the merge, the production URL answers. `SITE` holds that URL.
 
-- [ ] **T5 — Protect `main`**
+- [x] **T5 — Protect `main`**
   - Run `protect-main.sh` from `kruzer-platform` with the three check names, after the first green CI.
   - Verify: a direct push to `main` is rejected. A PR with a failing check cannot be merged. Running the script twice changes nothing.
 
