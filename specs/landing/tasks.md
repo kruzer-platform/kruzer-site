@@ -110,7 +110,7 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
 
 ## PR 8 — `landing/gif-export`
 
-- [ ] **T24 — `npm run export:gifs`**
+- [x] **T24 — `npm run export:gifs`**
   - Verify: it creates both GIFs and both MP4s, each GIF under 4 MB. Two runs give the same frames. The text can be read at 838 px wide, about the width of a GitHub README. The last frame joins the first without a jump.
 
 ## PR 9 — in `kruzer-platform` · its README
