@@ -20,7 +20,7 @@ export const build = defineDiagram({
     'to-service',
   ],
   steps: [
-    { caption: 'An approved task leaves the queue.', pieces: { task: 'on', 'to-sandbox': 'on' } },
+    { caption: 'An approved plan leaves the queue.', pieces: { task: 'on', 'to-sandbox': 'on' } },
     {
       caption: 'Kruzer starts an agent in an isolated sandbox.',
       pieces: { sandbox: 'on', 'to-sandbox': 'on' },
@@ -28,12 +28,19 @@ export const build = defineDiagram({
     { caption: 'The agent writes the code and runs the tests.', pieces: { sandbox: 'on' } },
     { caption: 'It opens a pull request.', pieces: { pr: 'on', 'to-pr': 'on' } },
     {
-      caption: 'A second agent reviews it.',
+      caption: 'A different agent reviews it.',
       pieces: { pr: 'on', reviewer: 'on', 'from-reviewer': 'on' },
     },
     {
-      caption: 'A person approves and merges.',
-      pieces: { pr: 'on', person: 'on', 'from-person': 'on' },
+      caption: 'Low risk, so the review agent approves and merges.',
+      // The person is there, but this time nobody needs to step in.
+      pieces: {
+        pr: 'on',
+        reviewer: 'on',
+        'from-reviewer': 'on',
+        person: 'off',
+        'from-person': 'off',
+      },
     },
     {
       caption: 'Argo CD deploys the new version.',

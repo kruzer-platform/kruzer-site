@@ -1,8 +1,8 @@
 ---
 const decisions = [
   {
-    name: "Agents can't merge",
-    why: "They work under their own GitHub identity, which can't bypass branch protection. Merging stays with a person.",
+    name: 'No agent approves its own work',
+    why: 'Another agent or a person reviews every change. Each project sets how much agents can decide, and high-risk changes always need a person.',
   },
   {
     name: 'One gateway for every model call',

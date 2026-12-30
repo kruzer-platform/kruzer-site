@@ -43,11 +43,11 @@ Build and publish a one-page site that shows **Kruzer** as a piece of engineerin
 | # | Section | Visual |
 |---|---|---|
 | 1 | Header and hero | Title, one paragraph, "Read the code" |
-| 2 | The factory is a closed loop | **Animation**, 8 steps |
+| 2 | From request to production, and back | **Animation**, 7 steps, plus the risk line and Improve |
 | 3 | Designed for companies with many services | **Animation**, 5 templates over a 250-square catalog |
-| 4 | Intake: from a signal to an approved task | **Animation**, 7 steps |
-| 5 | Build: from a task to production | **Animation**, 7 steps |
-| 6 | Close: from production to a new task | **Animation**, 6 steps on an incident chart, plus three limits |
+| 4 | Intake, Triage and Plan: from a request to an approved plan | **Animation**, 7 steps |
+| 5 | Build, Review and Deploy: from a plan to production | **Animation**, 7 steps |
+| 6 | Observe: from production to a new task | **Animation**, 6 steps on an incident chart, plus three limits |
 | 7 | What if an agent goes rogue? | **Animation**, 5 steps |
 | 8 | One platform, two ways in | Small diagram |
 | 9 | The stack, all declared in Git | Stack diagram with brand icons |
@@ -65,7 +65,7 @@ Build and publish a one-page site that shows **Kruzer** as a piece of engineerin
 - Captions are not announced by screen readers on every step. Each diagram has a text alternative that lists its steps.
 
 ### 5. People in the loop
-Keep the small person icon on **Approval**, **PR and review** and **Deploy**, and the line under the loop. It must stay subtle: no extra section about it.
+Keep the small person icon on **Triage**, **Plan**, **Review** and **Deploy**, with its legend and the line about risk under the loop. It means that a person can step in depending on risk, not that one always does. It must stay subtle: no extra section about it. (Changed by Juank on 2026-12-30, with the cycle of seven stages: `plan.md` §15.)
 
 ### 6. Responsive
 - Must work at 360, 768, 1280 and 1920 px, with no horizontal scroll.
@@ -115,7 +115,7 @@ Keep the small person icon on **Approval**, **PR and review** and **Deploy**, an
 ## Acceptance criteria
 
 1. `npm run verify` passes locally and CI is green.
-2. The 11 sections are present, in order, with the copy of the reference.
+2. The 11 sections are present, in order, with the copy of the reference and the approved differences (`plan.md` §14).
 3. The page looks modern and follows `design/direction/` in every section (👤 Juank confirms).
 4. At 360, 768, 1280 and 1920 px there is no horizontal scroll, overlapping or cut-off text (automated check plus screenshots in the PR).
 5. Each animation starts at step 1 when it enters the screen, stops when it leaves, and responds to Pause and Play with the keyboard.

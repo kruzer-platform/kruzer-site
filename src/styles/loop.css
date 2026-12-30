@@ -1,18 +1,81 @@
-.people {
-  display: flex;
-  gap: 12px;
-  align-items: start;
-  margin-top: 36px;
+/* The light of a line starts outside it, and the one to Deploy is long: past the screen. */
+#loop {
+  overflow-x: clip;
+}
+
+/* Under the ring: how risk works, and the module that improves the factory itself. */
+.below {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 56px;
+  align-items: center;
+  margin-top: 44px;
   color: var(--mute);
+}
+
+.below p {
+  max-width: 56ch;
   font-size: 16px;
+  text-wrap: pretty;
+}
+
+.legend {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.improve {
+  display: grid;
+  align-items: start;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  padding: 20px 22px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+
+.improve .node-icon {
+  stroke: var(--acc);
+}
+
+.improve h3 {
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+/* The way back from Review to Build. Its light leaves when the other one has arrived. */
+#loop .from-review {
+  background: repeating-linear-gradient(var(--line) 0 5px, transparent 5px 10px);
+}
+
+#loop .from-review::before,
+#loop .from-review::after {
+  animation-delay: 1s;
+}
+
+@media (max-width: 860px) {
+  .below {
+    grid-template-columns: 1fr;
+    margin-top: 28px;
+  }
 }
 
 /* Wide screens: a ring, with the caption in the middle. */
 @media (min-width: 861px) {
   #loop .stage {
+    --node: clamp(170px, 17.5vw, 210px);
+
+    /* From the middle of the ring to the side of Deploy, seen from a link of three columns. */
+    --from-center: calc(var(--node) / 2 + (100% - var(--node)) / 4);
+
     display: grid;
     gap: 0;
-    grid-template-columns: repeat(3, minmax(150px, 210px) minmax(20px, 1fr)) minmax(150px, 210px);
+    grid-template-columns: repeat(3, var(--node) 1fr) var(--node);
     grid-template-rows: auto 260px auto;
   }
 
@@ -45,64 +108,73 @@
     grid-area: 1 / 1;
   }
 
-  .to-approval {
+  .to-triage {
     grid-area: 1 / 2;
   }
 
-  .at-approval {
+  .at-triage {
     grid-area: 1 / 3;
   }
 
-  .to-runtime {
+  .to-plan {
     grid-area: 1 / 4;
   }
 
-  .at-runtime {
+  .at-plan {
     grid-area: 1 / 5;
   }
 
-  .to-review {
+  .to-build {
     grid-area: 1 / 6;
   }
 
-  .at-review {
+  .at-build {
     grid-area: 1 / 7;
   }
 
-  .to-deploy {
+  .to-review {
     grid-area: 2 / 7;
   }
 
-  .at-deploy {
+  .from-review {
+    grid-area: 2 / 7;
+  }
+
+  .at-review {
     grid-area: 3 / 7;
   }
 
-  .to-production {
-    grid-area: 3 / 6;
+  #loop .to-deploy {
+    grid-area: 3 / 4 / 4 / 7;
+    margin-left: var(--from-center);
   }
 
-  .at-production {
-    grid-area: 3 / 5;
+  .at-deploy {
+    grid-area: 3 / 3 / 4 / 6;
+    justify-self: center;
+    width: var(--node);
   }
 
-  .to-agents {
-    grid-area: 3 / 4;
+  #loop .to-observe {
+    grid-area: 3 / 2 / 4 / 5;
+    margin-right: var(--from-center);
   }
 
-  .at-agents {
-    grid-area: 3 / 3;
-  }
-
-  .to-ticket {
-    grid-area: 3 / 2;
-  }
-
-  .at-ticket {
+  .at-observe {
     grid-area: 3 / 1;
   }
 
   .to-intake {
     grid-area: 2 / 1;
+  }
+
+  /* Two lines side by side, one each way. */
+  #loop .to-review {
+    margin-right: 28px;
+  }
+
+  #loop .from-review {
+    margin-left: 28px;
   }
 }
 
@@ -111,8 +183,8 @@
 @media (max-width: 860px) {
   #loop .drawing {
     display: grid;
-    grid-template-rows: repeat(8, minmax(62px, auto));
-    grid-template-columns: 36px 1fr;
+    grid-template-rows: repeat(7, minmax(62px, auto));
+    grid-template-columns: 36px 1fr 20px;
     grid-auto-flow: column;
   }
 
@@ -127,7 +199,7 @@
     padding: 5px 14px;
   }
 
-  #loop .node-icon {
+  #loop .node .node-icon {
     grid-row: 1 / 3;
     align-self: center;
     margin: 0;
@@ -179,7 +251,7 @@
   #loop .to-intake {
     grid-row: 1 / -1;
     width: 21px;
-    height: 87.5%;
+    height: calc(100% * 6 / 7);
     margin-left: 3px;
     border: 2px solid var(--line);
     border-right: 0;
@@ -202,63 +274,82 @@
     width: 14px;
   }
 
+  /* From Review back to Build, on the right. */
+  #loop .from-review {
+    grid-row: 4 / span 2;
+    grid-column: 3;
+    width: 14px;
+    margin-left: 0;
+    border: 2px dashed var(--line);
+    border-left: 0;
+    border-radius: 0 10px 10px 0;
+    background: none;
+    clip-path: inset(0 -8px 0 0);
+
+    --from: 0%, 100%;
+    --toward: to top;
+    --head: 50% 7px;
+  }
+
+  #loop .from-review::before {
+    inset: 8px -2px 8px auto;
+    width: 2px;
+  }
+
+  #loop .from-review::after {
+    inset: 0 -8px 0 auto;
+    width: 14px;
+  }
+
   .at-intake {
     grid-row: 1;
   }
 
-  .to-approval {
+  .to-triage {
     grid-row: 1 / span 2;
   }
 
-  .at-approval {
+  .at-triage {
     grid-row: 2;
   }
 
-  .to-runtime {
+  .to-plan {
     grid-row: 2 / span 2;
   }
 
-  .at-runtime {
+  .at-plan {
     grid-row: 3;
   }
 
-  .to-review {
+  .to-build {
     grid-row: 3 / span 2;
   }
 
-  .at-review {
+  .at-build {
     grid-row: 4;
   }
 
-  .to-deploy {
+  .to-review {
     grid-row: 4 / span 2;
   }
 
-  .at-deploy {
+  .at-review {
     grid-row: 5;
   }
 
-  .to-production {
+  .to-deploy {
     grid-row: 5 / span 2;
   }
 
-  .at-production {
+  .at-deploy {
     grid-row: 6;
   }
 
-  .to-agents {
+  .to-observe {
     grid-row: 6 / span 2;
   }
 
-  .at-agents {
+  .at-observe {
     grid-row: 7;
-  }
-
-  .to-ticket {
-    grid-row: 7 / span 2;
-  }
-
-  .at-ticket {
-    grid-row: 8;
   }
 }

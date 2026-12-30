@@ -15,7 +15,7 @@ export const moments = [
   },
   {
     id: 'open',
-    name: 'Open a ticket',
+    name: 'Open a task',
     does: 'Same intake, same rules. Serious incidents also alert a person at once.',
   },
   {

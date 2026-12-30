@@ -19,12 +19,12 @@ const link = (id: (typeof build.pieces)[number], ways: string) => ({
 
 <section id="how" class="part">
   <div class="wrap">
-    <h2>Build: from a task to production</h2>
+    <h2>Build, Review and Deploy: from a plan to production</h2>
     <Diagram diagram={build} label="Build, step by step">
       <Node
         {...piece('task')}
         icon="chat"
-        title="Approved task"
+        title="Approved plan"
         detail={'"Add a health check to orders"'}
       />
       <div {...link('to-sandbox', 'right m-down')}></div>
@@ -40,10 +40,15 @@ const link = (id: (typeof build.pieces)[number], ways: string) => ({
         {...piece('reviewer')}
         icon="search"
         title="Review agent"
-        detail="Comments, never approves"
+        detail="Approves, or sends it back"
       />
       <div {...link('from-person', 'up m-up')}></div>
-      <Node {...piece('person')} icon="person" title="A person" detail="Approves and merges" />
+      <Node
+        {...piece('person')}
+        icon="person"
+        title="A person"
+        detail="Steps in when the risk is high"
+      />
       <div {...link('to-argo', 'right m-down')}></div>
       <Node {...piece('argo')} icon="sync" title="Argo CD" detail="Syncs from Git" />
       <div {...link('to-service', 'right m-down')}></div>
