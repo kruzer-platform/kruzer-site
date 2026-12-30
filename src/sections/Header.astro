@@ -3,7 +3,7 @@ import Mark from '../components/Mark.astro';
 import { LINKS } from '../config/site';
 
 // A section joins the menu when it exists.
-const sections: { href: string; label: string }[] = [];
+const sections = [{ href: '#loop', label: 'How it works' }];
 ---
 
 <header class="wrap">
@@ -23,6 +23,8 @@ const sections: { href: string; label: string }[] = [];
 
 <style>
   header {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;

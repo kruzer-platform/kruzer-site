@@ -1,0 +1,112 @@
+---
+import Diagram from '../components/Diagram.astro';
+import Node from '../components/Node.astro';
+import Person from '../components/Person.astro';
+import { loop } from '../diagrams/loop';
+import { pieceAttributes } from '../diagrams/types';
+import type { UiIcon } from '../icons/ui';
+import '../styles/loop.css';
+
+const nodes: {
+  id: (typeof loop.pieces)[number];
+  from: (typeof loop.pieces)[number];
+  /** Where the light goes on a wide screen. */
+  way: 'right' | 'down' | 'left' | 'up';
+  icon: UiIcon;
+  title: string;
+  detail: string;
+  person?: boolean;
+}[] = [
+  {
+    id: 'intake',
+    from: 'to-intake',
+    way: 'up',
+    icon: 'tray',
+    title: 'Intake',
+    detail: 'From people and agents',
+  },
+  {
+    id: 'approval',
+    from: 'to-approval',
+    way: 'right',
+    icon: 'shield',
+    title: 'Approval',
+    detail: 'A policy or a person',
+    person: true,
+  },
+  {
+    id: 'runtime',
+    from: 'to-runtime',
+    way: 'right',
+    icon: 'box',
+    title: 'Runtime',
+    detail: 'An agent in a sandbox',
+  },
+  {
+    id: 'review',
+    from: 'to-review',
+    way: 'right',
+    icon: 'branch',
+    title: 'PR and review',
+    detail: 'Agent review, human merge',
+    person: true,
+  },
+  {
+    id: 'deploy',
+    from: 'to-deploy',
+    way: 'down',
+    icon: 'sync',
+    title: 'Deploy',
+    detail: 'Argo CD, from Git',
+    person: true,
+  },
+  {
+    id: 'production',
+    from: 'to-production',
+    way: 'left',
+    icon: 'server',
+    title: 'Production',
+    detail: 'Metrics, logs, code quality',
+  },
+  {
+    id: 'agents',
+    from: 'to-agents',
+    way: 'left',
+    icon: 'pulse',
+    title: 'SRE and quality agents',
+    detail: 'Investigate, read only',
+  },
+  {
+    id: 'ticket',
+    from: 'to-ticket',
+    way: 'left',
+    icon: 'ticket',
+    title: 'Ticket',
+    detail: 'With cause and evidence',
+  },
+];
+---
+
+<section id="loop">
+  <div class="wrap">
+    <h2>The factory is a closed loop</h2>
+    <Diagram
+      diagram={loop}
+      stepNames={nodes.map(({ title, person }) =>
+        person ? `${title} (a person can decide here)` : title,
+      )}
+      label="The loop, step by step"
+    >
+      {nodes.map(({ id, from, way, ...node }) => (
+        <>
+          <div class={`link ${way} ${from}`} {...pieceAttributes(loop, from)} />
+          <Node class={`at-${id}`} {...node} {...pieceAttributes(loop, id)} />
+        </>
+      ))}
+    </Diagram>
+    <p class="people">
+      <Person />
+      <span>People step in for approvals, risky changes and anything an agent can't decide.</span>
+    </p>
+  </div>
+</section>

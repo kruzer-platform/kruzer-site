@@ -9,4 +9,10 @@
   --mute: #9db4c3;
   --acc: #45d0e6;
   --on-ink: #04202a;
+
+  /* The light end of the cyan gradient. */
+  --acc-light: #a5ecf7;
+
+  /* The brightest point of the glow behind the text, for the contrast test. */
+  --glow: #0e3a4a;
 }

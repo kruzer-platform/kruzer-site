@@ -1,4 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
+import { gzipSync } from 'node:zlib';
 import { expect, test } from '@playwright/test';
 import { META, SITE_URL } from '../../src/config/site';
 
@@ -36,6 +37,18 @@ test('asks nothing of third parties, breaks no CSP rule and caches the fonts', a
   expect(errors).toEqual([]);
   expect(fontCache).toHaveLength(2);
   for (const value of fontCache) expect(value).toBe('public, max-age=31536000, immutable');
+});
+
+test('ships at most 30 KB of compressed JavaScript', async ({ page }) => {
+  const scripts: string[] = [];
+  page.on('response', async (response) => {
+    if (response.request().resourceType() === 'script') scripts.push(await response.text());
+  });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  scripts.push(...(await page.locator('script').allTextContents()));
+  const size = gzipSync(scripts.join('\n')).length;
+  expect(size).toBeGreaterThan(100);
+  expect(size).toBeLessThanOrEqual(30 * 1024);
 });
 
 for (const width of [360, 768, 1280, 1920]) {

@@ -44,7 +44,7 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
   - `clock.ts`, `player.ts`, `main.ts` and the type of the definitions (plan §5).
   - Verify: unit tests with fake time: starts at step 1, 2.6 s per step, loops, pause and resume, reset on leaving, stop on a hidden tab. A definition that names an unknown piece fails the type check or a test.
 
-- [x] **T8 — Shared pieces**: moved to PR 3, where the loop is their first real use, instead of a test page nobody sees. States other than `on` arrive with the diagram that needs them.
+- [x] **T8 — Shared pieces**: moved to the loop's PR, their first real use, instead of a test page nobody sees. States other than `on` arrive with the diagram that needs them.
 
 ## PR 3 — `landing/loop` · the loop alone
 
@@ -56,7 +56,7 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
   - Verify: at 360 and 768 px, in each of the eight steps, the active node and the caption are both inside the screen, checked on a 360 × 640 one. No horizontal scroll and no clipped text.
 
 - [ ] **T11 — Loop behavior**
-  - Verify: tests of criteria 5 and 6 on the loop: starts at step 1 when it comes into view, stops on leaving, Pause and Play with the keyboard, reduced motion, and JavaScript off. `seek()` twice with the same arguments gives identical images. Lighthouse on the preview: performance ≥ 95 and accessibility 100.
+  - Verify: tests of criteria 5 and 6 on the loop: starts at step 1 when it comes into view, stops on leaving, Pause and Play with the keyboard, reduced motion, and JavaScript off. `seek()` twice with the same arguments gives the same image, but for one level of color of 255 in a few pixels, which the browser rounds differently. Lighthouse on the preview: performance ≥ 95 and accessibility 100.
 
 > ### ⏸️ STOP — Juank reviews the loop
 > 👤 On his computer and **on his phone**, with the preview URL. Nothing of PR 4 or later starts before his approval. His changes to the look or the rhythm go into `plan.md` first, because the other five animations inherit them.

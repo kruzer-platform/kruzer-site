@@ -22,7 +22,7 @@ export class Player {
   }
 
   /** One exact frame: the GIF export and the screenshots use it. */
-  seek(step: number, progress: number) {
+  async seek(step: number, progress: number) {
     this.clock.setPlaying(false);
     this.#root.toggleAttribute('data-instant', true);
     this.#render((step + this.#steps - 1) % this.#steps);
@@ -30,10 +30,14 @@ export class Player {
     this.#root.toggleAttribute('data-instant', false);
     this.#flush();
     this.#render(step);
-    for (const animation of this.#root.getAnimations({ subtree: true })) {
+    const animations = this.#root.getAnimations({ subtree: true });
+    for (const animation of animations) {
       animation.pause();
       animation.currentTime = progress * STEP_MS;
     }
+    await Promise.allSettled(animations.map(({ ready }) => ready));
+    // Two frames: the second one starts when the first is already painted.
+    for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame);
   }
 
   /** Clears the states first, so an animation that was half way starts again. */

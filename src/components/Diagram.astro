@@ -1,0 +1,55 @@
+---
+import { stateAttributes, type Diagram } from '../diagrams/types';
+import '../styles/diagram.css';
+
+interface Props {
+  diagram: Diagram;
+  /** The text alternative: what each step shows, besides its caption. */
+  stepNames: readonly string[];
+  label: string;
+}
+
+const { diagram, stepNames, label } = Astro.props;
+const total = diagram.steps.length;
+---
+
+<div
+  class="diagram"
+  id={diagram.id}
+  data-diagram
+  data-steps={total}
+  role="group"
+  aria-label={label}
+>
+  <div class="stage">
+    <div class="caption">
+      <div class="caption-texts" aria-hidden="true">
+        {diagram.steps.map(({ caption }, index) => (
+          <p {...stateAttributes(diagram.steps.map((_, at) => (at === index ? 'on' : undefined)))}>
+            <span class="display count">
+              Step {index + 1} of {total}
+            </span>
+            <span>{caption}</span>
+          </p>
+        ))}
+      </div>
+      <button type="button" data-play aria-label="Pause animations">
+        Pause
+      </button>
+    </div>
+    <div class="drawing" aria-hidden="true">
+      <slot />
+    </div>
+  </div>
+  <ol class="steps">
+    {diagram.steps.map(({ caption }, index) => (
+      <li>
+        <strong>{stepNames[index]}.</strong> {caption}
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  import '../engine/main';
+</script>

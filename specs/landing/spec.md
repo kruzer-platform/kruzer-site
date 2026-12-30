@@ -22,7 +22,7 @@ Build and publish a one-page site that shows **Kruzer** as a piece of engineerin
 | Kruzer's facts | `kruzer-platform/docs/architecture.md` |
 
 - The reference file comes from a design tool. It uses that tool's own tags (`x-dc`, `sc-for`, `{{ }}`) and runtime, so **it does not open on its own**. Read it for markup, CSS, copy and state logic; do not ship its runtime or its tags.
-- Only the **cyan** theme is implemented. Ignore the `amber` and `green` variants.
+- Start from the **cyan** theme, and ignore the `amber` and `green` variants. **One color family**, as in `landing.png`: night blue, near-white text and cyan (Juank, 2026-12-30).
 - If this spec and the reference disagree on copy, the reference wins. On looks, `direction/` wins. On behavior, this spec wins.
 
 ## Scope
@@ -65,7 +65,7 @@ Build and publish a one-page site that shows **Kruzer** as a piece of engineerin
 - Captions are not announced by screen readers on every step. Each diagram has a text alternative that lists its steps.
 
 ### 5. People in the loop
-Mark with a small "Person" label (it replaces the icon of the reference) **Approval**, **PR and review** and **Deploy**, and the line under the loop. It must stay subtle: no extra section about it.
+Keep the small person icon on **Approval**, **PR and review** and **Deploy**, and the line under the loop. It must stay subtle: no extra section about it.
 
 ### 6. Responsive
 - Must work at 360, 768, 1280 and 1920 px, with no horizontal scroll.
