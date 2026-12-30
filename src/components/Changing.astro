@@ -1,0 +1,24 @@
+---
+import { stateAttributes } from '../diagrams/types';
+
+interface Props {
+  /** The text of each step. */
+  texts: readonly string[];
+  still?: number | undefined;
+}
+
+const { texts, still } = Astro.props;
+---
+
+<span class="changing">
+  {[...new Set(texts)].map((text) => (
+    <span
+      {...stateAttributes(
+        texts.map((at) => (at === text ? 'on' : undefined)),
+        still,
+      )}
+    >
+      {text}
+    </span>
+  ))}
+</span>

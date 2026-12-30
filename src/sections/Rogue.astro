@@ -1,0 +1,67 @@
+---
+import Changing from '../components/Changing.astro';
+import Diagram from '../components/Diagram.astro';
+import Node from '../components/Node.astro';
+import { rogue, rogueTexts } from '../diagrams/rogue';
+import { pieceAttributes } from '../diagrams/types';
+import '../styles/rogue.css';
+
+const allowed = [
+  { id: 'models', name: 'Models, through the gateway' },
+  { id: 'tools', name: 'Platform tools' },
+  { id: 'github', name: 'GitHub, this repository only' },
+] as const;
+const closed = [
+  { id: 'unknown', name: 'Unknown host' },
+  { id: 'merge', name: 'Merge to main' },
+] as const;
+const { still } = rogue;
+---
+
+<section id="safety" class="part">
+  <div class="wrap">
+    <h2>What if an agent goes rogue?</h2>
+    <p class="lead">
+      Safety comes from isolation, not from the prompt. Every run gets a disposable sandbox with the
+      network closed by default.
+    </p>
+    <Diagram
+      diagram={rogue}
+      extras={[
+        undefined,
+        `Allowed: ${allowed.map(({ name }) => name).join('; ')}.`,
+        undefined,
+        undefined,
+        undefined,
+      ]}
+      label="The sandbox, step by step"
+    >
+      <Node class="at-sandbox" icon="box" title="Sandbox" {...pieceAttributes(rogue, 'sandbox')}>
+        <Changing texts={rogueTexts.sandbox} {still} />
+      </Node>
+      {allowed.map(({ id, name }) => (
+        <>
+          <div class={`link right m-down at-to-${id}`} {...pieceAttributes(rogue, `to-${id}`)} />
+          <div class={`node target at-${id}`} {...pieceAttributes(rogue, id)}>
+            <span class="display">{name}</span>
+            <span class="status">Allowed</span>
+          </div>
+        </>
+      ))}
+      {closed.map(({ id, name }) => (
+        <>
+          <div
+            class={`link right m-down closed at-to-${id}`}
+            {...pieceAttributes(rogue, `to-${id}`)}
+          />
+          <div class={`node target at-${id}`} {...pieceAttributes(rogue, id)}>
+            <span class="display">{name}</span>
+            <span class="status">
+              <Changing texts={rogueTexts[id]} {still} />
+            </span>
+          </div>
+        </>
+      ))}
+    </Diagram>
+  </div>
+</section>

@@ -1,0 +1,193 @@
+#safety .target {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 18px;
+}
+
+#safety .target .display {
+  font-size: 18px;
+}
+
+#safety .status {
+  display: grid;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+#safety .target[data-state='on'] .status {
+  color: var(--acc);
+}
+
+/* "Blocked" stands out by its shape and its word, not by one more color. */
+#safety .target[data-state='bad'] .status {
+  margin: -3px -10px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+}
+
+#safety .target .changing {
+  justify-items: end;
+}
+
+@media (min-width: 861px) {
+  #safety .drawing {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) minmax(60px, 1fr) minmax(0, 560px);
+    row-gap: 12px;
+  }
+
+  #safety .at-sandbox {
+    grid-area: 1 / 1 / 6 / 2;
+    justify-content: center;
+    padding: 28px;
+  }
+
+  #safety .at-sandbox .node-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  #safety .at-sandbox .node-title {
+    font-size: 24px;
+  }
+
+  #safety .link {
+    grid-column: 2;
+  }
+
+  #safety .target {
+    grid-column: 3;
+  }
+
+  #safety .link.closed {
+    --to: -50%, 0%;
+  }
+
+  #safety .stage {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 32px;
+  }
+
+  #safety .caption {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #safety :is(.at-models, .at-to-models) {
+    grid-row: 1;
+  }
+
+  #safety :is(.at-tools, .at-to-tools) {
+    grid-row: 2;
+  }
+
+  #safety :is(.at-github, .at-to-github) {
+    grid-row: 3;
+  }
+
+  #safety :is(.at-unknown, .at-to-unknown) {
+    grid-row: 4;
+  }
+
+  #safety :is(.at-merge, .at-to-merge) {
+    grid-row: 5;
+  }
+}
+
+/* Phones: the sandbox on top, and a rail that goes down to each destination. */
+@media (max-width: 860px) {
+  #safety .drawing {
+    --row: 54px;
+
+    display: grid;
+    grid-template-rows: auto 14px repeat(5, var(--row));
+    grid-template-columns: 26px 1fr;
+  }
+
+  #safety .at-sandbox {
+    grid-area: 1 / 1 / 2 / 3;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 14px;
+    padding: 9px 14px;
+  }
+
+  #safety .at-sandbox .node-icon {
+    grid-row: 1 / 3;
+    align-self: center;
+    margin: 0;
+  }
+
+  #safety .target {
+    grid-column: 2;
+    align-self: center;
+    padding: 10px 11px;
+  }
+
+  #safety .target .display {
+    font-size: 15px;
+  }
+
+  #safety .status {
+    font-size: 13px;
+  }
+
+  /* The branch from the rail to each destination. */
+  #safety .target::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 1px);
+    left: -14px;
+    width: 13px;
+    height: 2px;
+    background: var(--line);
+  }
+
+  #safety .link {
+    grid-column: 1;
+    grid-row-start: 2;
+    margin-bottom: calc(var(--row) / 2);
+  }
+
+  /* The rail is only broken after the last open destination. */
+  #safety .link.closed {
+    background:
+      linear-gradient(var(--line), var(--line)) top / 2px 163px no-repeat,
+      repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 14px);
+  }
+
+  #safety .at-to-unknown {
+    --to: 0%, -14%;
+  }
+
+  #safety .at-to-merge {
+    --to: 0%, -11%;
+  }
+
+  #safety :is(.at-models, .at-to-models) {
+    grid-row-end: 4;
+  }
+
+  #safety :is(.at-tools, .at-to-tools) {
+    grid-row-end: 5;
+  }
+
+  #safety :is(.at-github, .at-to-github) {
+    grid-row-end: 6;
+  }
+
+  #safety :is(.at-unknown, .at-to-unknown) {
+    grid-row-end: 7;
+  }
+
+  #safety :is(.at-merge, .at-to-merge) {
+    grid-row-end: 8;
+  }
+}

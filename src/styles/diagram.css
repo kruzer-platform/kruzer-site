@@ -1,5 +1,9 @@
 /* Shared by every diagram. The engine only changes data-state and data-running. */
 
+.diagram {
+  margin-top: 40px;
+}
+
 .node {
   position: relative;
   display: flex;
@@ -59,6 +63,20 @@
   position: absolute;
   top: 16px;
   right: 16px;
+}
+
+.node[data-state='bad'] {
+  border-color: var(--ink);
+}
+
+.node[data-state='off'] {
+  border-style: dashed;
+  border-color: var(--line);
+  background: none;
+}
+
+.node[data-state='off'] .node-title {
+  color: var(--mute);
 }
 
 /* A line between two nodes. A light with a tail runs along it, once per step. */
@@ -130,13 +148,18 @@
   --head: 50% 7px;
 }
 
-.link[data-state='on']::before,
-.link[data-state='on']::after {
+/* Closed: the line is broken, and the light stops half way. */
+.link.closed {
+  background: repeating-linear-gradient(var(--toward), var(--line) 0 6px, transparent 6px 14px);
+}
+
+.link:is([data-state='on'], [data-state='bad'])::before,
+.link:is([data-state='on'], [data-state='bad'])::after {
   animation: travel 1.5s cubic-bezier(0.45, 0, 0.4, 1) both paused;
 }
 
-[data-running] .link[data-state='on']::before,
-[data-running] .link[data-state='on']::after {
+[data-running] .link::before,
+[data-running] .link::after {
   animation-play-state: running;
 }
 
@@ -152,27 +175,39 @@
 
   85% {
     opacity: 1;
-    transform: none;
+    transform: translate(var(--to, 0%, 0%));
   }
 
   to {
     opacity: 0;
-    transform: none;
+    transform: translate(var(--to, 0%, 0%));
   }
 }
 
-/* Every caption is stacked in the same cell, so the tallest one reserves the height. */
+/* Captions and changing texts are stacked in one cell, so the largest reserves the space. */
 .caption-texts {
   display: grid;
 }
 
-.caption-texts p {
+.changing {
+  display: inline-grid;
+}
+
+.caption-texts p,
+.changing span {
   grid-area: 1 / 1;
   visibility: hidden;
 }
 
-.caption-texts p[data-state='on'] {
+.caption-texts p[data-state='on'],
+.changing span[data-state='on'] {
   visibility: visible;
+}
+
+.caption-texts p {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 500;
+  line-height: 1.25;
 }
 
 .caption-texts span {
@@ -207,6 +242,70 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+@media (min-width: 861px) {
+  .link.right,
+  .link.left {
+    align-self: center;
+  }
+
+  .link.down,
+  .link.up {
+    justify-self: center;
+  }
+}
+
+/* On a phone every diagram is vertical, and its caption sticks to the top. */
+@media (max-width: 860px) {
+  .diagram {
+    margin-top: 12px;
+  }
+
+  .caption {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 8px 10px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .caption-texts p {
+    font-size: 18px;
+  }
+
+  .caption .count {
+    margin-bottom: 2px;
+    font-size: 15px;
+  }
+
+  .link:is(.m-down, .m-up) {
+    justify-self: center;
+    width: 2px;
+    height: auto;
+    clip-path: inset(0 -8px);
+  }
+
+  .link:is(.m-down, .m-up)::after {
+    inset: 0 -7px;
+  }
+
+  .link.m-down {
+    --from: 0%, -100%;
+    --toward: to bottom;
+    --head: 50% calc(100% - 7px);
+  }
+
+  .link.m-up {
+    --from: 0%, 100%;
+    --toward: to top;
+    --head: 50% 7px;
+  }
 }
 
 [data-instant] *,

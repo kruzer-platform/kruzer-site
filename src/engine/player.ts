@@ -21,6 +21,11 @@ export class Player {
     );
   }
 
+  /** From the still frame to step 1. */
+  reset() {
+    this.#render(0);
+  }
+
   /** One exact frame: the GIF export and the screenshots use it. */
   async seek(step: number, progress: number) {
     this.clock.setPlaying(false);

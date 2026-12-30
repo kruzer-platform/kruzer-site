@@ -48,25 +48,25 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
 
 ## PR 3 — `landing/loop` · the loop alone
 
-- [ ] **T9 — Hero and loop on desktop**
+- [x] **T9 — Hero and loop on desktop**
   - Verify: screenshots at 1280 and 1920 px, with the loop at step 5, next to `design/direction/desktop.png`. The eight steps match the reference: node, connector, caption.
 
-- [ ] **T10 — Loop on a phone** (plan §6)
+- [x] **T10 — Loop on a phone** (plan §6)
   - Vertical list, return rail, sticky caption.
   - Verify: at 360 and 768 px, in each of the eight steps, the active node and the caption are both inside the screen, checked on a 360 × 640 one. No horizontal scroll and no clipped text.
 
-- [ ] **T11 — Loop behavior**
+- [x] **T11 — Loop behavior**
   - Verify: tests of criteria 5 and 6 on the loop: starts at step 1 when it comes into view, stops on leaving, Pause and Play with the keyboard, reduced motion, and JavaScript off. `seek()` twice with the same arguments gives the same image, but for one level of color of 255 in a few pixels, which the browser rounds differently. Lighthouse on the preview: performance ≥ 95 and accessibility 100.
 
-> ### ⏸️ STOP — Juank reviews the loop
+> ### ✅ Juank approved the loop on 2026-12-30
 > 👤 On his computer and **on his phone**, with the preview URL. Nothing of PR 4 or later starts before his approval. His changes to the look or the rhythm go into `plan.md` first, because the other five animations inherit them.
 
 ## PR 4 — `landing/build-and-rogue` · the two diagrams with connectors
 
-- [ ] **T12 — Build: from a task to production**
+- [x] **T12 — Build: from a task to production**
   - Verify: the seven steps match the reference, including the texts that change ("Running tests", "In review"). On a phone, the active step and the caption are both on screen in every step.
 
-- [ ] **T13 — What if an agent goes rogue?**
+- [x] **T13 — What if an agent goes rogue?**
   - Verify: the five steps match the reference. "Blocked" is told by text too, not only by color. The "Destroyed" state passes the contrast check.
 
 ## PR 5 — `landing/services-intake-close` · the other three
