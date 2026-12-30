@@ -108,6 +108,10 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
   - Verify: Lighthouse on mobile, median of 3: performance ≥ 95, accessibility 100, best practices ≥ 95, SEO 100, layout shift < 0.05. Every link answers. gitleaks is clean over the whole history.
   - 👤 LinkedIn Post Inspector shows the title, description and image. The LinkedIn link works. The page is right on Juank's phone.
 
+- [ ] **T28 — `kruzer.app`** (`landing/custom-domain`)
+  - The custom domain in `wrangler.jsonc`, and `SITE_URL`.
+  - Verify: `https://kruzer.app` serves the page, and its canonical URL and social tags use it. The previews still work.
+
 ## PR 8 — `landing/gif-export`
 
 - [x] **T24 — `npm run export:gifs`**

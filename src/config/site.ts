@@ -1,8 +1,5 @@
-/**
- * The only place that holds the site's URL and its links.
- * SITE_URL is Cloudflare's free URL. The custom domain, kruzer.app, will replace it.
- */
-export const SITE_URL = 'https://kruzer-site.kruzer-platform.workers.dev';
+/** The only place that holds the site's links and its URL, a custom domain in wrangler.jsonc. */
+export const SITE_URL = 'https://kruzer.app';
 
 export const LINKS = {
   organization: 'https://github.com/kruzer-platform',

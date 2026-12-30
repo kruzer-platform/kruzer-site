@@ -18,7 +18,7 @@ describe('configuration', () => {
     for (const url of [SITE_URL, ...Object.values(LINKS)]) expect(url).toMatch(/^https:\/\//);
   });
 
-  it('keeps the site URL in one place', () => {
+  it('keeps the site URL in one place, and its domain in the Cloudflare route', () => {
     const host = new URL(SITE_URL).host;
     const files = ['src', 'public', 'astro.config.mjs', 'wrangler.jsonc'].flatMap((path) =>
       statSync(path).isDirectory()
@@ -28,7 +28,10 @@ describe('configuration', () => {
     const holders = files.filter(
       (file) => statSync(file).isFile() && readFileSync(file, 'utf8').includes(host),
     );
-    expect(holders).toEqual(['src/config/site.ts']);
+    expect(holders).toEqual(['src/config/site.ts', 'wrangler.jsonc']);
+    expect(readFileSync('wrangler.jsonc', 'utf8')).toContain(
+      `"routes": [{ "pattern": "${host}", "custom_domain": true }]`,
+    );
   });
 
   it('has a description that search engines show whole', () => {
