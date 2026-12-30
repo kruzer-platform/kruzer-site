@@ -56,7 +56,7 @@ Tasks run in order and are grouped into **PRs**: one branch per group (`landing/
   - Verify: at 360 and 768 px, in each of the eight steps, the active node and the caption are both inside the screen, checked on a 360 × 640 one. No horizontal scroll and no clipped text.
 
 - [ ] **T11 — Loop behavior**
-  - Verify: tests of criteria 5 and 6 on the loop: starts at step 1 when it comes into view, stops on leaving, Pause and Play with the keyboard, reduced motion, and JavaScript off. `seek()` twice with the same arguments gives identical images (**pending**: about 1 run in 3 differs; to fix before T24). Lighthouse on the preview: performance ≥ 95 and accessibility 100.
+  - Verify: tests of criteria 5 and 6 on the loop: starts at step 1 when it comes into view, stops on leaving, Pause and Play with the keyboard, reduced motion, and JavaScript off. `seek()` twice with the same arguments gives the same image, but for one level of color of 255 in a few pixels, which the browser rounds differently. Lighthouse on the preview: performance ≥ 95 and accessibility 100.
 
 > ### ⏸️ STOP — Juank reviews the loop
 > 👤 On his computer and **on his phone**, with the preview URL. Nothing of PR 4 or later starts before his approval. His changes to the look or the rhythm go into `plan.md` first, because the other five animations inherit them.

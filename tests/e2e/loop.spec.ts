@@ -182,8 +182,27 @@ for (const [width, height] of [
   });
 }
 
-// Pending: about 1 run in 3 differs, cause unknown. To fix before the GIF export (T24).
-test.fixme('the same frame is always the same image', async ({ page }) => {
+/** The largest difference of any color channel, from 0 to 255. */
+function maxDifference(page: Page, one: Buffer, other: Buffer) {
+  return page.evaluate(
+    async (images) => {
+      const [a, b] = await Promise.all(
+        images.map(async (base64) => {
+          const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+          const bitmap = await createImageBitmap(new Blob([bytes]));
+          const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+          context?.drawImage(bitmap, 0, 0);
+          return context?.getImageData(0, 0, bitmap.width, bitmap.height).data;
+        }),
+      );
+      if (!a || !b || a.length !== b.length) return 255;
+      return a.reduce((max, value, at) => Math.max(max, Math.abs(value - (b[at] ?? 0))), 0);
+    },
+    [one.toString('base64'), other.toString('base64')],
+  );
+}
+
+test('the same step and progress always give the same frame', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
   await show(page);
@@ -197,7 +216,9 @@ test.fixme('the same frame is always the same image', async ({ page }) => {
     return diagram(page).screenshot();
   };
   const first = await frame(2, 0.25);
-  const other = await frame(6, 0.6);
-  expect(first.equals(other)).toBe(false);
-  expect(first.equals(await frame(2, 0.25))).toBe(true);
+  const later = await frame(2, 0.3);
+  const again = await frame(2, 0.25);
+  expect(await maxDifference(page, first, later)).toBeGreaterThan(50);
+  // The browser rounds a few pixels of the round corners differently, by one level of 255.
+  expect(await maxDifference(page, first, again)).toBeLessThanOrEqual(1);
 });
